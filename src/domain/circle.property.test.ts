@@ -9,10 +9,28 @@ import {
   membersArb,
   randomsArb,
   uniqueIdsArb,
+  validMembersArb,
   validNameArb,
 } from '../test/arbitraries';
+import { deepFreeze } from '../test/freeze';
 import { MAX_KOBO } from './money';
-import { createCircle, orderByDraw, sanitiseName, type CircleErrorCode, type CreateCircleInput } from './circle';
+import {
+  behindMembers,
+  createCircle,
+  currentRoundIndex,
+  cycleProgress,
+  heldKobo,
+  newLedger,
+  orderByDraw,
+  recordContribution,
+  recordPayout,
+  roundSummary,
+  sanitiseName,
+  type Circle,
+  type CircleErrorCode,
+  type CreateCircleInput,
+  type Ledger,
+} from './circle';
 
 const FORBIDDEN = /[\u0000-\u001F\u007F\u202A-\u202E\u2066-\u2069]/;
 
@@ -207,6 +225,224 @@ describe('P3: orderByDraw', () => {
         const r2 = orderByDraw(frozen, frozenRandoms);
         expect(frozen).toEqual(before);
         expect(r2).toEqual(r1);
+      }),
+      PROPERTY_OPTIONS,
+    );
+  });
+});
+
+// ---------------------------------------------------------------------------
+// Ledger helpers for P5 to P7
+// ---------------------------------------------------------------------------
+
+const PAID_AT = '2025-01-01T00:00:00.000Z';
+
+/** A valid circle: 2 to 30 members, contribution of 1 to 1_000_000_000 kobo. */
+const circleArb: fc.Arbitrary<Circle> = fc
+  .tuple(validMembersArb, fc.integer({ min: 1, max: MAX_KOBO }), fc.uuid())
+  .map(([members, contributionKobo, id]) => {
+    const r = createCircle({
+      id,
+      name: 'Test circle',
+      contributionKobo,
+      memberNames: members.map((m) => m.name),
+      memberIds: members.map((m) => m.id),
+    });
+    if (!r.ok) throw new Error(`generator built an invalid circle: ${r.error.code}`);
+    return r.value;
+  });
+
+/** Unwraps an ok result or fails the test with the error code. */
+function must<T>(r: { ok: true; value: T } | { ok: false; error: { code: string } }): T {
+  if (!r.ok) throw new Error(`unexpected error ${r.error.code}`);
+  return r.value;
+}
+
+/**
+ * Every member pays the full contribution for `round` (split in two parts when `splits` says so),
+ * then the payout is recorded. Ids come from `counter`.
+ */
+function playRound(
+  circle: Circle,
+  start: Ledger,
+  round: number,
+  splits: readonly number[],
+  counter: { n: number },
+): Ledger {
+  let ledger = start;
+  circle.members.forEach((m, i) => {
+    const c = circle.contributionKobo;
+    const s = splits[i] ?? 0;
+    const first = c > 1 && s % 2 === 1 ? 1 + (s % (c - 1)) : c;
+    const parts = first === c ? [c] : [first, c - first];
+    for (const amountKobo of parts) {
+      ledger = must(
+        recordContribution(circle, ledger, {
+          id: `c-${counter.n++}`,
+          roundIndex: round,
+          memberId: m.id,
+          amountKobo,
+          paidAt: PAID_AT,
+        }),
+      );
+    }
+  });
+  return must(recordPayout(circle, ledger, { id: `p-${counter.n++}`, roundIndex: round, paidAt: PAID_AT }));
+}
+
+const splitsArb = fc.array(fc.nat(), { minLength: 30, maxLength: 30 });
+
+describe('P5: full cycle', () => {
+  it('pays every member once, holds nothing and completes', () => {
+    fc.assert(
+      fc.property(circleArb, splitsArb, (circle, splits) => {
+        const n = circle.members.length;
+        const pot = circle.contributionKobo * n;
+        const counter = { n: 0 };
+        let ledger = newLedger(circle.id);
+
+        for (let round = 0; round < n; round++) {
+          expect(currentRoundIndex(circle, ledger)).toBe(round);
+          ledger = playRound(circle, ledger, round, splits, counter);
+        }
+
+        expect(ledger.payouts.map((p) => p.recipientId)).toEqual(circle.members.map((m) => m.id));
+        expect(new Set(ledger.payouts.map((p) => p.recipientId)).size).toBe(n);
+        expect(ledger.payouts.every((p) => p.amountKobo === pot)).toBe(true);
+        expect(ledger.payouts.map((p) => p.roundIndex)).toEqual(circle.members.map((_, i) => i));
+        expect(must(heldKobo(ledger))).toBe(0);
+        expect(currentRoundIndex(circle, ledger)).toBeNull();
+        expect(cycleProgress(circle, ledger)).toEqual({ roundsPaidOut: n, totalRounds: n, complete: true });
+        expect(behindMembers(circle, ledger)).toEqual([]);
+      }),
+      PROPERTY_OPTIONS,
+    );
+  });
+});
+
+describe('P6: overpayment', () => {
+  it('rejects any contribution that pushes a member over the contribution and leaves the ledger unchanged', () => {
+    fc.assert(
+      fc.property(
+        circleArb,
+        splitsArb,
+        fc.nat(),
+        fc.nat(),
+        fc.nat(),
+        fc.nat(),
+        (circle, splits, roundsDone, memberPick, firstPick, extraPick) => {
+          const n = circle.members.length;
+          const c = circle.contributionKobo;
+          const counter = { n: 0 };
+          let ledger = newLedger(circle.id);
+          const done = roundsDone % n; // leaves at least one open round
+          for (let round = 0; round < done; round++) ledger = playRound(circle, ledger, round, splits, counter);
+
+          const member = circle.members[memberPick % n]!;
+          const first = 1 + (firstPick % c); // 1..c, may already fill the contribution
+          ledger = must(
+            recordContribution(circle, ledger, {
+              id: `c-${counter.n++}`,
+              roundIndex: done,
+              memberId: member.id,
+              amountKobo: first,
+              paidAt: PAID_AT,
+            }),
+          );
+
+          const remaining = c - first;
+          // Smallest overshoot is remaining + 1; allow a wide range above it, still safe integers.
+          const amountKobo = remaining + 1 + (extraPick % (2 * MAX_KOBO));
+          const before = structuredClone(ledger);
+          const r = recordContribution(circle, ledger, {
+            id: `c-${counter.n++}`,
+            roundIndex: done,
+            memberId: member.id,
+            amountKobo,
+            paidAt: PAID_AT,
+          });
+
+          expect(r.ok).toBe(false);
+          if (!r.ok) expect(r.error.code).toBe('OVERPAYMENT');
+          expect(ledger).toEqual(before);
+        },
+      ),
+      PROPERTY_OPTIONS,
+    );
+  });
+});
+
+describe('P7: frozen inputs and repeat calls', () => {
+  const probeArb = fc.record({
+    circle: circleArb,
+    splits: splitsArb,
+    roundsDone: fc.nat(),
+    partial: fc.array(fc.tuple(fc.nat(), fc.nat()), { maxLength: 6 }),
+    roundPick: fc.integer({ min: -2, max: 32 }),
+    amount: fc.oneof(fc.integer({ min: -5, max: 5 }), fc.integer({ min: 1, max: 2 * MAX_KOBO })),
+    memberPick: fc.nat(),
+    unknownMember: fc.boolean(),
+    reuseId: fc.boolean(),
+  });
+
+  it('gives deep-equal results on repeat calls, never throws, and never mutates frozen inputs', () => {
+    fc.assert(
+      fc.property(probeArb, (p) => {
+        const { circle } = p;
+        const n = circle.members.length;
+        const counter = { n: 0 };
+        let ledger = newLedger(circle.id);
+        const done = p.roundsDone % (n + 1); // 0..n, so completed cycles are covered
+        for (let round = 0; round < done; round++) ledger = playRound(circle, ledger, round, p.splits, counter);
+        if (done < n) {
+          for (const [mi, amt] of p.partial) {
+            const r = recordContribution(circle, ledger, {
+              id: `c-${counter.n++}`,
+              roundIndex: done,
+              memberId: circle.members[mi % n]!.id,
+              amountKobo: 1 + (amt % Math.max(1, circle.contributionKobo - 1)),
+              paidAt: PAID_AT,
+            });
+            if (r.ok) ledger = r.value; // overpayments are simply skipped
+          }
+        }
+
+        deepFreeze(circle);
+        deepFreeze(ledger);
+        const circleBefore = structuredClone(circle);
+        const ledgerBefore = structuredClone(ledger);
+
+        const usedId = ledger.contributions[0]?.id ?? 'c-0';
+        const contributionCmd = deepFreeze({
+          id: p.reuseId ? usedId : `new-${counter.n}`,
+          roundIndex: p.roundPick,
+          memberId: p.unknownMember ? 'nobody' : circle.members[p.memberPick % n]!.id,
+          amountKobo: p.amount,
+          paidAt: PAID_AT,
+        });
+        const payoutCmd = deepFreeze({
+          id: p.reuseId ? usedId : `newp-${counter.n}`,
+          roundIndex: p.roundPick,
+          paidAt: PAID_AT,
+        });
+
+        const calls: Array<() => unknown> = [
+          () => currentRoundIndex(circle, ledger),
+          () => cycleProgress(circle, ledger),
+          () => recordContribution(circle, ledger, contributionCmd),
+          () => recordPayout(circle, ledger, payoutCmd),
+          () => roundSummary(circle, ledger, p.roundPick),
+          () => behindMembers(circle, ledger),
+          () => heldKobo(ledger),
+        ];
+        for (const call of calls) {
+          const first = call();
+          const second = call();
+          expect(second).toEqual(first);
+        }
+
+        expect(circle).toEqual(circleBefore);
+        expect(ledger).toEqual(ledgerBefore);
       }),
       PROPERTY_OPTIONS,
     );

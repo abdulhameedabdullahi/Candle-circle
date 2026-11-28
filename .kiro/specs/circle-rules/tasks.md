@@ -41,38 +41,38 @@ Three batches. Stop and commit between batches. Never edit a failing test withou
 
 **STOP: commit Batch 1 before starting Batch 2.**
 
-- [~] 8. Implement ledger basics
+- [x] 8. Implement ledger basics
   - `newLedger`, `currentRoundIndex`, `cycleProgress`.
   - _Requirements: 4.1, 4.2, 4.3_
 
-- [~] 9. Implement `recordContribution`
+- [x] 9. Implement `recordContribution`
   - Fixed check order from design.md. Return a new ledger, never mutate.
   - _Requirements: 5.1 to 5.8_
 
-- [~] 10. Implement `recordPayout`
+- [x] 10. Implement `recordPayout`
   - Recipient is `members[roundIndex]`, amount is the pot. Caller cannot set either.
   - _Requirements: 6.1 to 6.5_
 
-- [~] 11. Implement summaries
+- [x] 11. Implement summaries
   - `roundSummary`, `behindMembers`, `heldKobo`.
   - _Requirements: 7.1, 7.2, 7.3_
 
-- [~] 12. Add `src/test/freeze.ts` (deep freeze) and a model for P4
+- [x] 12. Add `src/test/freeze.ts` (deep freeze) and a model for P4
   - Independent model of the ledger that predicts each command's outcome and error code.
 
-- [~] 13. Write P4 in `src/domain/circle.model.test.ts`
+- [x] 13. Write P4 in `src/domain/circle.model.test.ts`
   - Random `contribute` and `payout` command sequences. Check the money rules after each command. Failed commands return the model's code and leave the ledger deep-equal.
   - _Requirements: 5.8, 6.x, money-rules 3 to 6_
 
-- [~] 14. Write P5, P6, P7 in `src/domain/circle.property.test.ts`
+- [x] 14. Write P5, P6, P7 in `src/domain/circle.property.test.ts`
   - P5 full cycle, P6 overpayment, P7 frozen inputs and repeat calls.
   - _Requirements: 4, 5.6, 5.8, 6, 7, 8.1_
 
-- [~] 15. Add the purity source scan in `src/domain/circle.purity.test.ts`
+- [x] 15. Add the purity source scan in `src/domain/circle.purity.test.ts`
   - Fail if `circle.ts` contains clock, `Math.random`, DOM, storage, `throw` or a React import.
   - _Requirements: 8.1_
 
-- [~] 16. Check Batch 2
+- [x] 16. Check Batch 2
   - Run `npm run typecheck`
   - Run `npm test`
   - Run `npm run build`
