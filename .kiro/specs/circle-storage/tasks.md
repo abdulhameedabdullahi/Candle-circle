@@ -36,29 +36,29 @@ Three batches. Stop and commit between batches. Never edit a failing test withou
   - Run `npm run build`
 ## Batch 2: export, parse, restore, P1 to P5
 **STOP: commit Batch 1 before starting Batch 2.**
-- [~] 10. Implement export in `src/storage/backup.ts`
+- [x] 10. Implement export in `src/storage/backup.ts`
   - `exportBackup` (pure, hand copy) and `backupToJson` (two-space indent).
   - _Requirements: 5.1, 5.2_
-- [~] 11. Implement `parseBackup` in `src/storage/backup.ts`
+- [x] 11. Implement `parseBackup` in `src/storage/backup.ts`
   - Follow the check order in design.md: type, size, JSON, object, forbidden keys (iterative scan), format, version, circle, ledger shape, replay, payout match.
   - Replay in the order the domain allows. A domain error is `INVALID_BACKUP` with the code in the message. Extra fields are dropped.
   - _Requirements: 6.1 to 6.5_
-- [~] 12. Implement `restoreBackup` in `src/storage/restore.ts`
+- [x] 12. Implement `restoreBackup` in `src/storage/restore.ts`
   - Queued, one transaction, `add` after a `get` check so nothing is overwritten. Name is cut to 29 code points plus " (restored)". New ids from `RestoreIds`. `ledger.circleId` becomes `newCircleId`.
   - Add `src/storage/index.ts` with the public exports.
   - _Requirements: 6.6_
-- [~] 13. Add generators in `src/test/storageArbitraries.ts`
+- [x] 13. Add generators in `src/test/storageArbitraries.ts`
   - Valid circle and ledger from random valid domain commands. Only `createCircle`, `newLedger`, `recordContribution` and `recordPayout` build the data.
   - _Requirements: Property-based tests (generation rule)_
-- [~] 14. Write example tests for backup and restore
+- [x] 14. Write example tests for backup and restore
   - `backup.test.ts`: export shape and purity, two-space JSON, each parse failure, size limit at 1,000,000 and 1,000,001, each forbidden key, extra fields dropped, replay error code in the message.
   - `restore.test.ts`: new circle, name suffix and 40 code point cut, new ids, `circleId` replaced, an existing `newCircleId` is refused and nothing changes.
   - _Requirements: 5.1, 5.2, 6.1 to 6.6_
-- [~] 15. Write property tests P1 to P5 in `src/storage/storage.property.test.ts`
+- [x] 15. Write property tests P1 to P5 in `src/storage/storage.property.test.ts`
   - P1 round trip, P2 never throws, P3 tampering, P4 save queue, P5 restore.
   - Use the shared `PROPERTY_OPTIONS`. Add a `**Validates: Requirements X.Y**` comment to each.
   - _Requirements: 4.2, 5.x, 6.x, 7.1_
-- [~] 16. Check Batch 2
+- [x] 16. Check Batch 2
   - Run `npm run typecheck`
   - Run `npm test`
   - Run `npm run build`
