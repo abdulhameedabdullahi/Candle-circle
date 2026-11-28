@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Domain tests on edit",
+      "trigger": "PostToolUse",
+      "description": "Runs domain tests when an agent edit changes a file under src/domain",
+      "matcher": "fs_write|str_replace",
+      "action": {
+        "type": "command",
+        "command": "node scripts/domain-tests-hook.mjs",
+        "timeout": 120
+      }
+    }
+  ]
+}
