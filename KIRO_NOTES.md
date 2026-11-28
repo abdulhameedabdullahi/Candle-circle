@@ -4,6 +4,7 @@
 | --- | --- | --- | --- | --- |
 | 2026 | Project scaffold | - | - | Setup only. Money and Result modules with tests. |
 | 2026 | circle-rules (tasks 1 to 19) | NOT RECORDED. Read from the Kiro usage panel and fill in. | None in `circle.ts`. Property tests caught no implementation bug. They did expose two mistakes in the tests themselves (see below). | See "circle-rules findings". |
+| 2026 | circle-storage (tasks 1 to 19) | NOT RECORDED. Read from the Kiro usage panel and fill in. | None recorded. No property-test failure was reported to the notes author. | See "circle-storage findings". |
 
 ## circle-rules findings
 
@@ -21,5 +22,17 @@ What happened, including failures.
 - P4 sequence coverage was not measured. We do not know how often generated command sequences reach deep states such as a full round, a completed cycle, or each error code.
 - The purity source scan (task 15) was never proven to fail. No deliberate violation (for example `Math.random` in `circle.ts`) was added to show the scan catches it.
 - Properties P1 to P7 have no `**Validates: Requirements X.Y**` annotations, which the testing guidelines require.
+
+**Checks.** Results of typecheck, test and build for task 19 are listed in the task report.
+
+## circle-storage findings
+
+**Test helper.** idb under node needs more than indexedDB. useFreshDatabase in src/test/storageHelpers.ts installs a new IDBFactory per test and also sets the other fake-indexeddb classes as globals (IDBRequest, IDBOpenDBRequest, IDBDatabase, IDBTransaction, IDBObjectStore, IDBIndex, IDBCursor, IDBCursorWithValue, IDBKeyRange, IDBVersionChangeEvent). It restores or deletes them after each test and does not import ake-indexeddb/auto.
+
+**Bugs found by property tests.** None recorded.
+
+**Infrastructure failure.** One task failed once with a network error and succeeded on retry. It was not a code problem.
+
+**Credits.** NOT RECORDED. They were not readable from the session. Read them from the Kiro usage panel and fill in.
 
 **Checks.** Results of typecheck, test and build for task 19 are listed in the task report.

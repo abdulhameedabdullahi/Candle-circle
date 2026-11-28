@@ -64,13 +64,13 @@ Three batches. Stop and commit between batches. Never edit a failing test withou
   - Run `npm run build`
 ## Batch 3: error code tests, docs, notes
 **STOP: commit Batch 2 before starting Batch 3.**
-- [-] 17. Write one example test for every error code in `src/storage/errorCodes.test.ts`
+- [x] 17. Write one example test for every error code in `src/storage/errorCodes.test.ts`
   - A table of the six codes, each with a call that returns it. The test fails if a code is missing from the table.
   - _Requirements: 1.2, 1.3, 1.4, 2.3, 3.2, 6.2, 6.3_
-- [~] 18. Add a "Storage and backup" section to `docs/ARCHITECTURE.md`
+- [x] 18. Add a "Storage and backup" section to `docs/ARCHITECTURE.md`
   - Stores, six codes, queue, backup format, import check order, the restore rules.
   - _Requirements: 8.1_
-- [~] 19. Final task: update `KIRO_NOTES.md`, then check
+- [x] 19. Final task: update `KIRO_NOTES.md`, then check
   - Add a row and a "circle-storage findings" section: what the spec found, any bug a property test caught (or "none"), and the credits used. If credits cannot be read, write "NOT RECORDED" and say so.
   - Run `npm run typecheck`
   - Run `npm test`
