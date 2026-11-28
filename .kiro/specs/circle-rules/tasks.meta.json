@@ -1,0 +1,218 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1. Add test helpers": [
+      {
+        "executionId": "384c6a89-8470-43ae-be99-a549e623c34f",
+        "chatSessionId": "sess_9d27c9c7-e71c-450f-80cc-47164b7c05fb",
+        "timestamp": 1795873190992
+      },
+      {
+        "executionId": "384c6a89-8470-43ae-be99-a549e623c34f",
+        "chatSessionId": "sess_9d27c9c7-e71c-450f-80cc-47164b7c05fb",
+        "timestamp": 1795873218278
+      },
+      {
+        "executionId": "384c6a89-8470-43ae-be99-a549e623c34f",
+        "chatSessionId": "sess_9d27c9c7-e71c-450f-80cc-47164b7c05fb",
+        "timestamp": 1795873349764
+      }
+    ],
+    "2. Define types and error codes in `src/domain/circle.ts`": [
+      {
+        "executionId": "384c6a89-8470-43ae-be99-a549e623c34f",
+        "chatSessionId": "sess_9d27c9c7-e71c-450f-80cc-47164b7c05fb",
+        "timestamp": 1795873191799
+      },
+      {
+        "executionId": "384c6a89-8470-43ae-be99-a549e623c34f",
+        "chatSessionId": "sess_9d27c9c7-e71c-450f-80cc-47164b7c05fb",
+        "timestamp": 1795873357124
+      },
+      {
+        "executionId": "384c6a89-8470-43ae-be99-a549e623c34f",
+        "chatSessionId": "sess_9d27c9c7-e71c-450f-80cc-47164b7c05fb",
+        "timestamp": 1795873440562
+      }
+    ],
+    "3. Implement `sanitiseName`": [
+      {
+        "executionId": "384c6a89-8470-43ae-be99-a549e623c34f",
+        "chatSessionId": "sess_9d27c9c7-e71c-450f-80cc-47164b7c05fb",
+        "timestamp": 1795873193202
+      },
+      {
+        "executionId": "384c6a89-8470-43ae-be99-a549e623c34f",
+        "chatSessionId": "sess_9d27c9c7-e71c-450f-80cc-47164b7c05fb",
+        "timestamp": 1795873473974
+      },
+      {
+        "executionId": "732db875-2536-4344-a06e-99ff7a457dd0",
+        "chatSessionId": "sess_05f7816a-3565-49e8-8db8-c8a10d93605b",
+        "timestamp": 1795878091610
+      },
+      {
+        "executionId": "732db875-2536-4344-a06e-99ff7a457dd0",
+        "chatSessionId": "sess_05f7816a-3565-49e8-8db8-c8a10d93605b",
+        "timestamp": 1795878104816
+      },
+      {
+        "executionId": "732db875-2536-4344-a06e-99ff7a457dd0",
+        "chatSessionId": "sess_05f7816a-3565-49e8-8db8-c8a10d93605b",
+        "timestamp": 1795878348493
+      }
+    ],
+    "4. Implement `createCircle`": [
+      {
+        "executionId": "384c6a89-8470-43ae-be99-a549e623c34f",
+        "chatSessionId": "sess_9d27c9c7-e71c-450f-80cc-47164b7c05fb",
+        "timestamp": 1795873195052
+      },
+      {
+        "executionId": "732db875-2536-4344-a06e-99ff7a457dd0",
+        "chatSessionId": "sess_05f7816a-3565-49e8-8db8-c8a10d93605b",
+        "timestamp": 1795878352356
+      },
+      {
+        "executionId": "732db875-2536-4344-a06e-99ff7a457dd0",
+        "chatSessionId": "sess_05f7816a-3565-49e8-8db8-c8a10d93605b",
+        "timestamp": 1795878472156
+      }
+    ],
+    "5. Implement `orderByDraw`": [
+      {
+        "executionId": "384c6a89-8470-43ae-be99-a549e623c34f",
+        "chatSessionId": "sess_9d27c9c7-e71c-450f-80cc-47164b7c05fb",
+        "timestamp": 1795873195483
+      },
+      {
+        "executionId": "732db875-2536-4344-a06e-99ff7a457dd0",
+        "chatSessionId": "sess_05f7816a-3565-49e8-8db8-c8a10d93605b",
+        "timestamp": 1795878476757
+      },
+      {
+        "executionId": "732db875-2536-4344-a06e-99ff7a457dd0",
+        "chatSessionId": "sess_05f7816a-3565-49e8-8db8-c8a10d93605b",
+        "timestamp": 1795878517130
+      }
+    ],
+    "6. Write property tests P1 to P3 in `src/domain/circle.property.test.ts`": [
+      {
+        "executionId": "384c6a89-8470-43ae-be99-a549e623c34f",
+        "chatSessionId": "sess_9d27c9c7-e71c-450f-80cc-47164b7c05fb",
+        "timestamp": 1795873195837
+      },
+      {
+        "executionId": "732db875-2536-4344-a06e-99ff7a457dd0",
+        "chatSessionId": "sess_05f7816a-3565-49e8-8db8-c8a10d93605b",
+        "timestamp": 1795878521153
+      },
+      {
+        "executionId": "732db875-2536-4344-a06e-99ff7a457dd0",
+        "chatSessionId": "sess_05f7816a-3565-49e8-8db8-c8a10d93605b",
+        "timestamp": 1795878829806
+      }
+    ],
+    "7. Check Batch 1": [
+      {
+        "executionId": "384c6a89-8470-43ae-be99-a549e623c34f",
+        "chatSessionId": "sess_9d27c9c7-e71c-450f-80cc-47164b7c05fb",
+        "timestamp": 1795873196109
+      },
+      {
+        "executionId": "732db875-2536-4344-a06e-99ff7a457dd0",
+        "chatSessionId": "sess_05f7816a-3565-49e8-8db8-c8a10d93605b",
+        "timestamp": 1795878831410
+      },
+      {
+        "executionId": "732db875-2536-4344-a06e-99ff7a457dd0",
+        "chatSessionId": "sess_05f7816a-3565-49e8-8db8-c8a10d93605b",
+        "timestamp": 1795878992059
+      }
+    ],
+    "8. Implement ledger basics": [
+      {
+        "executionId": "384c6a89-8470-43ae-be99-a549e623c34f",
+        "chatSessionId": "sess_9d27c9c7-e71c-450f-80cc-47164b7c05fb",
+        "timestamp": 1795873196397
+      }
+    ],
+    "9. Implement `recordContribution`": [
+      {
+        "executionId": "384c6a89-8470-43ae-be99-a549e623c34f",
+        "chatSessionId": "sess_9d27c9c7-e71c-450f-80cc-47164b7c05fb",
+        "timestamp": 1795873196733
+      }
+    ],
+    "10. Implement `recordPayout`": [
+      {
+        "executionId": "384c6a89-8470-43ae-be99-a549e623c34f",
+        "chatSessionId": "sess_9d27c9c7-e71c-450f-80cc-47164b7c05fb",
+        "timestamp": 1795873197019
+      }
+    ],
+    "11. Implement summaries": [
+      {
+        "executionId": "384c6a89-8470-43ae-be99-a549e623c34f",
+        "chatSessionId": "sess_9d27c9c7-e71c-450f-80cc-47164b7c05fb",
+        "timestamp": 1795873197246
+      }
+    ],
+    "12. Add `src/test/freeze.ts` (deep freeze) and a model for P4": [
+      {
+        "executionId": "384c6a89-8470-43ae-be99-a549e623c34f",
+        "chatSessionId": "sess_9d27c9c7-e71c-450f-80cc-47164b7c05fb",
+        "timestamp": 1795873197484
+      }
+    ],
+    "13. Write P4 in `src/domain/circle.model.test.ts`": [
+      {
+        "executionId": "384c6a89-8470-43ae-be99-a549e623c34f",
+        "chatSessionId": "sess_9d27c9c7-e71c-450f-80cc-47164b7c05fb",
+        "timestamp": 1795873197701
+      }
+    ],
+    "14. Write P5, P6, P7 in `src/domain/circle.property.test.ts`": [
+      {
+        "executionId": "384c6a89-8470-43ae-be99-a549e623c34f",
+        "chatSessionId": "sess_9d27c9c7-e71c-450f-80cc-47164b7c05fb",
+        "timestamp": 1795873197947
+      }
+    ],
+    "15. Add the purity source scan in `src/domain/circle.purity.test.ts`": [
+      {
+        "executionId": "384c6a89-8470-43ae-be99-a549e623c34f",
+        "chatSessionId": "sess_9d27c9c7-e71c-450f-80cc-47164b7c05fb",
+        "timestamp": 1795873198326
+      }
+    ],
+    "16. Check Batch 2": [
+      {
+        "executionId": "384c6a89-8470-43ae-be99-a549e623c34f",
+        "chatSessionId": "sess_9d27c9c7-e71c-450f-80cc-47164b7c05fb",
+        "timestamp": 1795873198684
+      }
+    ],
+    "17. Write one example test for every error code in `src/domain/circle.test.ts`": [
+      {
+        "executionId": "384c6a89-8470-43ae-be99-a549e623c34f",
+        "chatSessionId": "sess_9d27c9c7-e71c-450f-80cc-47164b7c05fb",
+        "timestamp": 1795873198968
+      }
+    ],
+    "18. Add a \"Circle rules\" section to `docs/ARCHITECTURE.md`": [
+      {
+        "executionId": "384c6a89-8470-43ae-be99-a549e623c34f",
+        "chatSessionId": "sess_9d27c9c7-e71c-450f-80cc-47164b7c05fb",
+        "timestamp": 1795873199240
+      }
+    ],
+    "19. Final task: update `KIRO_NOTES.md`, then check": [
+      {
+        "executionId": "384c6a89-8470-43ae-be99-a549e623c34f",
+        "chatSessionId": "sess_9d27c9c7-e71c-450f-80cc-47164b7c05fb",
+        "timestamp": 1795873199703
+      }
+    ]
+  }
+}
