@@ -2,35 +2,35 @@
 Three batches. Stop and commit between batches. Never edit a failing test without showing the failure first. Do not change `src/domain`.
 ## Batch 1: database, circles, ledgers, queue, tests
 **STOP: commit anything uncommitted (including this spec) before starting Batch 1.**
-- [~] 1. Add test helpers
+- [x] 1. Add test helpers
   - Create `src/test/storageHelpers.ts` with `useFreshDatabase()`: a new `IDBFactory` from `fake-indexeddb` in `beforeEach`, the old value restored in `afterEach`.
   - _Requirements: 7.1_
-- [~] 2. Add error types in `src/storage/errors.ts`
+- [x] 2. Add error types in `src/storage/errors.ts`
   - `StorageErrorCode` (six codes) and `StorageResult<T>`.
   - _Requirements: 1.4_
-- [~] 3. Implement the database guard in `src/storage/db.ts`
+- [x] 3. Implement the database guard in `src/storage/db.ts`
   - `DB_NAME`, `DB_VERSION`, store names, and `runStorage(work)`: opens with idb, creates both stores, closes in `finally`.
   - `STORAGE_UNAVAILABLE` when `indexedDB` is missing. `STORAGE_FAILED` for anything else. Never throws or rejects.
   - _Requirements: 1.1, 1.2, 1.3_
-- [~] 4. Implement the save queue in `src/storage/queue.ts`
+- [x] 4. Implement the save queue in `src/storage/queue.ts`
   - One promise chain that never rejects. A throw inside a task becomes `STORAGE_FAILED` and the next task still runs.
   - _Requirements: 4.1, 4.2_
-- [~] 5. Implement the circle validator in `src/storage/validate.ts`
+- [x] 5. Implement the circle validator in `src/storage/validate.ts`
   - `rebuildCircle(raw)`: shape check, then `createCircle`. A domain error becomes `INVALID_BACKUP` with the code in the message.
   - _Requirements: 2.2, 6.5_
-- [~] 6. Implement circles in `src/storage/circles.ts`
+- [x] 6. Implement circles in `src/storage/circles.ts`
   - `saveCircle` (queued), `loadCircle`, `listCircles` (skipped count), `deleteCircle` (queued, one transaction over both stores, `NOT_FOUND`).
   - _Requirements: 2.1, 2.2, 2.3_
-- [~] 7. Implement ledgers in `src/storage/ledgers.ts`
+- [x] 7. Implement ledgers in `src/storage/ledgers.ts`
   - `saveLedger` (queued, `NOT_FOUND` when the circle is missing, one transaction), `loadLedger` (`newLedger` when none is stored).
   - _Requirements: 3.1, 3.2_
-- [~] 8. Write example tests for Batch 1
+- [x] 8. Write example tests for Batch 1
   - `db.test.ts`: database name, version and stores, `STORAGE_UNAVAILABLE`, `STORAGE_FAILED`, nothing throws.
   - `circles.test.ts`: save, load, list with a bad record skipped and counted, delete removes the ledger too, `NOT_FOUND`.
   - `ledgers.test.ts`: save, load, empty ledger when none, `NOT_FOUND`.
   - `queue.test.ts`: two unawaited saves finish in order, a failed save does not block the next, the last ledger is stored.
   - _Requirements: 1.1 to 1.3, 2.1 to 2.3, 3.1, 3.2, 4.1, 4.2, 7.1_
-- [~] 9. Check Batch 1
+- [x] 9. Check Batch 1
   - Run `npm run typecheck`
   - Run `npm test`
   - Run `npm run build`
