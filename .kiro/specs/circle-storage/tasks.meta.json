@@ -1,0 +1,138 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1. Add test helpers": [
+      {
+        "executionId": "72bea33b-9479-4bf3-b8d6-9d46ec6e906a",
+        "chatSessionId": "sess_9c849c86-99e6-49af-b4fb-fad5ff9581dc",
+        "timestamp": 1795882733614
+      }
+    ],
+    "2. Add error types in `src/storage/errors.ts`": [
+      {
+        "executionId": "72bea33b-9479-4bf3-b8d6-9d46ec6e906a",
+        "chatSessionId": "sess_9c849c86-99e6-49af-b4fb-fad5ff9581dc",
+        "timestamp": 1795882734079
+      }
+    ],
+    "3. Implement the database guard in `src/storage/db.ts`": [
+      {
+        "executionId": "72bea33b-9479-4bf3-b8d6-9d46ec6e906a",
+        "chatSessionId": "sess_9c849c86-99e6-49af-b4fb-fad5ff9581dc",
+        "timestamp": 1795882734690
+      }
+    ],
+    "4. Implement the save queue in `src/storage/queue.ts`": [
+      {
+        "executionId": "72bea33b-9479-4bf3-b8d6-9d46ec6e906a",
+        "chatSessionId": "sess_9c849c86-99e6-49af-b4fb-fad5ff9581dc",
+        "timestamp": 1795882735422
+      }
+    ],
+    "5. Implement the circle validator in `src/storage/validate.ts`": [
+      {
+        "executionId": "72bea33b-9479-4bf3-b8d6-9d46ec6e906a",
+        "chatSessionId": "sess_9c849c86-99e6-49af-b4fb-fad5ff9581dc",
+        "timestamp": 1795882735563
+      }
+    ],
+    "6. Implement circles in `src/storage/circles.ts`": [
+      {
+        "executionId": "72bea33b-9479-4bf3-b8d6-9d46ec6e906a",
+        "chatSessionId": "sess_9c849c86-99e6-49af-b4fb-fad5ff9581dc",
+        "timestamp": 1795882735684
+      }
+    ],
+    "7. Implement ledgers in `src/storage/ledgers.ts`": [
+      {
+        "executionId": "72bea33b-9479-4bf3-b8d6-9d46ec6e906a",
+        "chatSessionId": "sess_9c849c86-99e6-49af-b4fb-fad5ff9581dc",
+        "timestamp": 1795882735766
+      }
+    ],
+    "8. Write example tests for Batch 1": [
+      {
+        "executionId": "72bea33b-9479-4bf3-b8d6-9d46ec6e906a",
+        "chatSessionId": "sess_9c849c86-99e6-49af-b4fb-fad5ff9581dc",
+        "timestamp": 1795882735866
+      }
+    ],
+    "9. Check Batch 1": [
+      {
+        "executionId": "72bea33b-9479-4bf3-b8d6-9d46ec6e906a",
+        "chatSessionId": "sess_9c849c86-99e6-49af-b4fb-fad5ff9581dc",
+        "timestamp": 1795882735957
+      }
+    ],
+    "10. Implement export in `src/storage/backup.ts`": [
+      {
+        "executionId": "72bea33b-9479-4bf3-b8d6-9d46ec6e906a",
+        "chatSessionId": "sess_9c849c86-99e6-49af-b4fb-fad5ff9581dc",
+        "timestamp": 1795882736042
+      }
+    ],
+    "11. Implement `parseBackup` in `src/storage/backup.ts`": [
+      {
+        "executionId": "72bea33b-9479-4bf3-b8d6-9d46ec6e906a",
+        "chatSessionId": "sess_9c849c86-99e6-49af-b4fb-fad5ff9581dc",
+        "timestamp": 1795882736131
+      }
+    ],
+    "12. Implement `restoreBackup` in `src/storage/restore.ts`": [
+      {
+        "executionId": "72bea33b-9479-4bf3-b8d6-9d46ec6e906a",
+        "chatSessionId": "sess_9c849c86-99e6-49af-b4fb-fad5ff9581dc",
+        "timestamp": 1795882736310
+      }
+    ],
+    "13. Add generators in `src/test/storageArbitraries.ts`": [
+      {
+        "executionId": "72bea33b-9479-4bf3-b8d6-9d46ec6e906a",
+        "chatSessionId": "sess_9c849c86-99e6-49af-b4fb-fad5ff9581dc",
+        "timestamp": 1795882736443
+      }
+    ],
+    "14. Write example tests for backup and restore": [
+      {
+        "executionId": "72bea33b-9479-4bf3-b8d6-9d46ec6e906a",
+        "chatSessionId": "sess_9c849c86-99e6-49af-b4fb-fad5ff9581dc",
+        "timestamp": 1795882736549
+      }
+    ],
+    "15. Write property tests P1 to P5 in `src/storage/storage.property.test.ts`": [
+      {
+        "executionId": "72bea33b-9479-4bf3-b8d6-9d46ec6e906a",
+        "chatSessionId": "sess_9c849c86-99e6-49af-b4fb-fad5ff9581dc",
+        "timestamp": 1795882736667
+      }
+    ],
+    "16. Check Batch 2": [
+      {
+        "executionId": "72bea33b-9479-4bf3-b8d6-9d46ec6e906a",
+        "chatSessionId": "sess_9c849c86-99e6-49af-b4fb-fad5ff9581dc",
+        "timestamp": 1795882736765
+      }
+    ],
+    "17. Write one example test for every error code in `src/storage/errorCodes.test.ts`": [
+      {
+        "executionId": "72bea33b-9479-4bf3-b8d6-9d46ec6e906a",
+        "chatSessionId": "sess_9c849c86-99e6-49af-b4fb-fad5ff9581dc",
+        "timestamp": 1795882736856
+      }
+    ],
+    "18. Add a \"Storage and backup\" section to `docs/ARCHITECTURE.md`": [
+      {
+        "executionId": "72bea33b-9479-4bf3-b8d6-9d46ec6e906a",
+        "chatSessionId": "sess_9c849c86-99e6-49af-b4fb-fad5ff9581dc",
+        "timestamp": 1795882736968
+      }
+    ],
+    "19. Final task: update `KIRO_NOTES.md`, then check": [
+      {
+        "executionId": "72bea33b-9479-4bf3-b8d6-9d46ec6e906a",
+        "chatSessionId": "sess_9c849c86-99e6-49af-b4fb-fad5ff9581dc",
+        "timestamp": 1795882737112
+      }
+    ]
+  }
+}
