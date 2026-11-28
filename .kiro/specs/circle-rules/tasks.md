@@ -81,15 +81,15 @@ Three batches. Stop and commit between batches. Never edit a failing test withou
 
 **STOP: commit Batch 2 before starting Batch 3.**
 
-- [~] 17. Write one example test for every error code in `src/domain/circle.test.ts`
+- [x] 17. Write one example test for every error code in `src/domain/circle.test.ts`
   - A table of all 17 codes. The test fails if a code in `CircleErrorCode` has no example.
   - _Requirements: 1.2, 2.2 to 2.5, 3.2, 5.2 to 5.7, 6.2, 6.3, 6.5_
 
-- [~] 18. Add a "Circle rules" section to `docs/ARCHITECTURE.md`
+- [x] 18. Add a "Circle rules" section to `docs/ARCHITECTURE.md`
   - Types, check order, pot and conservation rules.
   - _Requirements: 9.1_
 
-- [~] 19. Final task: update `KIRO_NOTES.md`, then check
+- [x] 19. Final task: update `KIRO_NOTES.md`, then check
   - Add a row: what this spec found, any bug a property test caught (or "none"), and the credits this spec used (read from the Kiro usage panel).
   - _Requirements: 9.2_
   - Run `npm run typecheck`
