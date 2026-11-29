@@ -18,6 +18,10 @@ export interface MemberListProps {
   headingRef?: React.Ref<HTMLHeadingElement>;
 }
 
+function nameHue(name: string): number {
+  return name.split('').reduce((h, c) => ((h * 31 + c.charCodeAt(0)) >>> 0) % 360, 7);
+}
+
 export function MemberList({ circle, summary, canRecord, onRecord, headingRef }: MemberListProps) {
   const byId = new Map(summary.members.map((m) => [m.memberId, m] as const));
   return (
@@ -30,20 +34,41 @@ export function MemberList({ circle, summary, canRecord, onRecord, headingRef }:
           const row = byId.get(m.id);
           const status = row?.status ?? 'unpaid';
           const isRecipient = m.id === summary.recipient.id;
+          const recordable = canRecord && status !== 'paid';
+          const hue = nameHue(m.name);
           return (
-            <li key={m.id} className="member-row" data-member-id={m.id} data-status={status}>
+            <li
+              key={m.id}
+              className={`member-row${recordable ? ' member-row--recordable' : ''}`}
+              data-member-id={m.id}
+              data-status={status}
+              onClick={recordable ? () => onRecord(m.id) : undefined}
+            >
+              <span
+                className="member-avatar"
+                aria-hidden="true"
+                style={{
+                  background: `hsl(${hue}, 50%, 25%)`,
+                  color: `hsl(${hue}, 70%, 80%)`,
+                }}
+              >
+                {m.name[0]?.toUpperCase() ?? '?'}
+              </span>
               <span className="member-name">{m.name}</span>
               <span className={`member-status badge badge--${status}`}>{STATUS_TEXT[status]}</span>
               {isRecipient ? (
                 <span className="member-turn badge badge--recipient">Collects this round</span>
               ) : null}
-              {canRecord && status !== 'paid' ? (
-                <>
-                  {' '}
-                  <button type="button" onClick={() => onRecord(m.id)}>
-                    Record payment for {m.name}
-                  </button>
-                </>
+              {recordable ? (
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onRecord(m.id);
+                  }}
+                >
+                  Record payment for {m.name}
+                </button>
               ) : null}
             </li>
           );

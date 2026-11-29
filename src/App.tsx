@@ -231,11 +231,14 @@ export function App({ env = defaultEnv }: AppProps) {
 
   return (
     <main>
-      <h1>Candle Circle</h1>
+      <h1>
+        <span className="app-icon" aria-hidden="true">🕯 </span>
+        Candle Circle
+      </h1>
       <StatusArea notice={notice} saveStatus={saveStatus} onRetry={() => void save()} />
       <section data-screen={screen}>
         {screen === 'list' && (
-          <>
+          <div className="screen-enter">
             <h2>Your circles</h2>
             <CircleList
               rows={rows}
@@ -259,10 +262,10 @@ export function App({ env = defaultEnv }: AppProps) {
                 />
               </label>
             </p>
-          </>
+          </div>
         )}
         {screen === 'create' && (
-          <>
+          <div className="screen-enter">
             <nav className="screen-nav">
               <button type="button" className="secondary back-btn" onClick={goToList}>
                 Back to circles
@@ -270,10 +273,10 @@ export function App({ env = defaultEnv }: AppProps) {
             </nav>
             <h2>Start a circle</h2>
             <CreateCircleForm env={env} onCreated={created} onNotice={setNotice} />
-          </>
+          </div>
         )}
         {screen === 'circle' && (
-          <>
+          <div className="screen-enter">
             <nav className="screen-nav">
               <button type="button" className="secondary back-btn" onClick={goToList}>
                 Back to circles
@@ -319,7 +322,7 @@ export function App({ env = defaultEnv }: AppProps) {
             {manualText !== null && (
               <textarea readOnly aria-label="Circle status" value={manualText} rows={6} />
             )}
-          </>
+          </div>
         )}
       </section>
       <Footer />

@@ -12,6 +12,26 @@ body {
   line-height: 1.5;
 }
 
+/* Warm ambient glow from the bottom — like a candle on a table */
+body::before {
+  content: '';
+  position: fixed;
+  left: -25%;
+  right: -25%;
+  bottom: -10%;
+  height: 55vh;
+  background: radial-gradient(ellipse at center bottom, rgba(255, 150, 30, 0.09) 0%, transparent 65%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+main {
+  position: relative;
+  z-index: 1;
+}
+
+/* ─── Typography ──────────────────────────────────────── */
+
 h1,
 h2,
 h3 {
@@ -21,19 +41,26 @@ h3 {
 }
 
 h1 {
-  font-size: 1.75rem;
-  margin: 0.75rem 0 0.25rem;
-  letter-spacing: 0.01em;
+  font-size: 1.9rem;
+  margin: 0.75rem 0 0.5rem;
+  letter-spacing: 0.04em;
+  text-shadow: 0 0 32px rgba(255, 181, 71, 0.45), 0 0 64px rgba(255, 181, 71, 0.18);
 }
 
 h2 {
   font-size: 1.375rem;
   margin: 0.5rem 0 0.75rem;
+  letter-spacing: 0.01em;
 }
 
 h3 {
-  font-size: 1.125rem;
+  font-size: 1.1rem;
   margin: 0.75rem 0 0.5rem;
+}
+
+.app-icon {
+  font-style: normal;
+  letter-spacing: 0;
 }
 
 /* One column, readable at 320px. */
@@ -62,15 +89,31 @@ footer {
 footer {
   margin-top: 2rem;
   padding-top: 1rem;
-  border-top: 1px solid color-mix(in srgb, var(--muted) 30%, transparent);
+  border-top: 1px solid rgba(184, 169, 148, 0.2);
   font-size: 0.875rem;
 }
 
-/* Errors: ember text only on night. */
+/* Errors */
 .error {
   color: var(--ember);
-  background: var(--night);
   padding: 0.25rem 0;
+}
+
+/* ─── Screen enter animation ──────────────────────────── */
+
+@keyframes screen-enter {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.screen-enter {
+  animation: screen-enter 0.22s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
 }
 
 /* ─── Status area ─────────────────────────────────────── */
@@ -80,24 +123,24 @@ footer {
   margin-bottom: 0.75rem;
 }
 
-.status-area [role="status"] p {
-  margin: 0.25rem 0;
+.status-area [role='status'] p {
+  margin: 0.2rem 0;
   font-size: 0.9375rem;
 }
 
-/* ─── Top navigation bar for sub-screens ─────────────── */
+/* ─── Top navigation bar ──────────────────────────────── */
 
 .screen-nav {
   display: flex;
   align-items: center;
   margin-bottom: 0.75rem;
   padding-bottom: 0.75rem;
-  border-bottom: 1px solid color-mix(in srgb, var(--muted) 25%, transparent);
+  border-bottom: 1px solid rgba(184, 169, 148, 0.2);
 }
 
 .back-btn {
   font-size: 0.875rem;
-  padding: 0.375rem 0.75rem;
+  padding: 0.375rem 0.875rem;
   min-height: 36px;
 }
 
@@ -119,56 +162,74 @@ footer {
 }
 
 .badge--paid {
-  background: color-mix(in srgb, #4ade80 15%, transparent);
+  background: rgba(74, 222, 128, 0.14);
   color: #86efac;
-  border: 1px solid color-mix(in srgb, #4ade80 35%, transparent);
+  border: 1px solid rgba(74, 222, 128, 0.32);
 }
 
 .badge--part {
-  background: color-mix(in srgb, var(--flame) 15%, transparent);
+  background: rgba(255, 181, 71, 0.14);
   color: var(--flame);
-  border: 1px solid color-mix(in srgb, var(--flame) 35%, transparent);
+  border: 1px solid rgba(255, 181, 71, 0.32);
 }
 
 .badge--unpaid {
   background: transparent;
   color: var(--muted);
-  border: 1px solid color-mix(in srgb, var(--muted) 35%, transparent);
+  border: 1px solid rgba(184, 169, 148, 0.3);
 }
 
 .badge--recipient {
-  background: color-mix(in srgb, var(--flame) 18%, transparent);
+  background: rgba(255, 181, 71, 0.16);
   color: var(--wax);
-  border: 1px solid color-mix(in srgb, var(--flame) 45%, transparent);
+  border: 1px solid rgba(255, 181, 71, 0.4);
 }
 
 .badge--complete {
-  background: color-mix(in srgb, #4ade80 12%, transparent);
+  background: rgba(74, 222, 128, 0.1);
   color: #86efac;
-  border: 1px solid color-mix(in srgb, #4ade80 30%, transparent);
+  border: 1px solid rgba(74, 222, 128, 0.25);
   font-size: 0.75rem;
 }
 
 /* ─── Collection progress bar ─────────────────────────── */
 
 .round-progress {
-  height: 6px;
-  background: color-mix(in srgb, var(--muted) 20%, transparent);
-  border-radius: 3px;
+  height: 7px;
+  background: rgba(184, 169, 148, 0.18);
+  border-radius: 999px;
   margin: 0.25rem 0 1.25rem;
   overflow: hidden;
 }
 
 .round-progress__fill {
   height: 100%;
-  background: var(--flame);
-  border-radius: 3px;
+  background: linear-gradient(90deg, var(--flame) 0%, #ffd180 100%);
+  border-radius: 999px;
+  box-shadow: 0 0 8px rgba(255, 181, 71, 0.6);
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .round-progress__fill {
-    transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
   }
+}
+
+/* ─── Member avatar ───────────────────────────────────── */
+
+.member-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  min-width: 2rem;
+  border-radius: 50%;
+  font-weight: 700;
+  font-size: 0.8125rem;
+  flex-shrink: 0;
+  user-select: none;
+  font-family: var(--font-body);
 }
 
 /* ─── Member list ─────────────────────────────────────── */
@@ -183,32 +244,45 @@ ul.member-list {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.4rem 0.75rem;
-  padding: 0.625rem 0;
-  border-bottom: 1px solid color-mix(in srgb, var(--muted) 30%, transparent);
+  gap: 0.4rem 0.6rem;
+  padding: 0.625rem 0.5rem;
+  border-bottom: 1px solid rgba(184, 169, 148, 0.2);
+  border-radius: 0.375rem;
+  margin: 0 -0.5rem;
+}
+
+.member-row--recordable {
+  cursor: pointer;
+  transition: background-color 0.12s ease;
+}
+
+.member-row--recordable:hover {
+  background: rgba(255, 181, 71, 0.05);
+}
+
+.member-row--recordable:active {
+  background: rgba(255, 181, 71, 0.1);
 }
 
 .member-name {
   font-weight: 500;
+  flex: 1;
+  min-width: 6rem;
 }
 
 /* ─── Circle list rows ────────────────────────────────── */
 
 .circle-row {
   cursor: pointer;
-  padding: 0.75rem 0.5rem;
-  border-radius: 0.375rem;
-  margin: 0 -0.5rem;
-  border-bottom: 1px solid color-mix(in srgb, var(--muted) 25%, transparent);
   transition: background-color 0.12s ease;
 }
 
 .circle-row:hover {
-  background: color-mix(in srgb, var(--flame) 6%, transparent);
+  background: rgba(255, 181, 71, 0.06);
 }
 
 .circle-row:active {
-  background: color-mix(in srgb, var(--flame) 12%, transparent);
+  background: rgba(255, 181, 71, 0.12);
 }
 
 .circle-row__name {
@@ -227,8 +301,8 @@ ul.member-list {
   margin: 1rem 0;
   padding: 0.875rem 1rem;
   border-radius: 0.5rem;
-  background: color-mix(in srgb, var(--surface) 60%, transparent);
-  border: 1px solid color-mix(in srgb, var(--muted) 40%, transparent);
+  background: rgba(42, 31, 25, 0.6);
+  border: 1px solid rgba(184, 169, 148, 0.3);
 }
 
 .payout-panel p {
@@ -241,7 +315,7 @@ ul.member-list {
 
 .payout-panel[data-ready='true'] {
   border-color: var(--flame);
-  background: color-mix(in srgb, var(--flame) 8%, var(--surface));
+  background: rgba(255, 181, 71, 0.07);
 }
 
 .payout-panel__label {
@@ -256,6 +330,8 @@ ul.member-list {
   flex-wrap: wrap;
   gap: 0.625rem;
   margin: 1.5rem 0 0.75rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(184, 169, 148, 0.15);
 }
 
 /* ─── Update banner ───────────────────────────────────── */
@@ -273,7 +349,7 @@ ul.member-list {
   align-items: center;
   gap: 1rem;
   flex-wrap: wrap;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5), 0 0 20px rgba(255, 181, 71, 0.1);
 }
 
 .update-banner p {
@@ -297,46 +373,53 @@ button {
   background: var(--flame);
   color: var(--night);
   border: 2px solid var(--flame);
-  padding: 0.5rem 1rem;
+  padding: 0.5rem 1.125rem;
   cursor: pointer;
-  font-weight: 600;
-  letter-spacing: 0.01em;
-  transition: opacity 0.1s ease, filter 0.1s ease;
+  font-weight: 700;
+  letter-spacing: 0.015em;
+  transition: filter 0.12s ease, transform 0.1s ease;
 }
 
 button:hover {
-  filter: brightness(1.1);
+  filter: brightness(1.12);
 }
 
 button:active {
-  filter: brightness(0.9);
+  transform: scale(0.97);
 }
 
 button.secondary {
-  background: var(--night);
+  background: transparent;
   color: var(--wax);
-  border-color: var(--flame);
+  border-color: rgba(255, 181, 71, 0.5);
   font-weight: 500;
 }
 
 button.secondary:hover {
-  background: color-mix(in srgb, var(--flame) 10%, var(--night));
+  background: rgba(255, 181, 71, 0.08);
+  border-color: var(--flame);
 }
 
 input,
 textarea {
-  background: var(--night);
+  background: rgba(27, 20, 16, 0.8);
   color: var(--wax);
-  border: 2px solid var(--muted);
+  border: 2px solid rgba(184, 169, 148, 0.4);
   padding: 0.5rem 0.75rem;
   width: 100%;
-  transition: border-color 0.15s ease;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 input:focus,
 textarea:focus {
   border-color: var(--flame);
+  box-shadow: 0 0 0 3px rgba(255, 181, 71, 0.15);
   outline: none;
+}
+
+textarea::placeholder {
+  color: rgba(184, 169, 148, 0.5);
+  font-style: italic;
 }
 
 label {
@@ -344,41 +427,68 @@ label {
   margin: 0.75rem 0 0.25rem;
   font-weight: 500;
   font-size: 0.9375rem;
+  color: var(--wax);
 }
 
-/* Focus ring on every control. */
+/* Focus ring */
 :focus-visible {
   outline: 3px solid var(--flame);
   outline-offset: 2px;
 }
 
-/* ─── Table and candles ───────────────────────────────── */
+/* ─── SVG: table and candles ──────────────────────────── */
 
 .seance-table {
   display: block;
   width: 100%;
   max-width: 28rem;
   height: auto;
-  margin: 0 auto;
+  margin: 0.5rem auto 0;
+  overflow: visible;
+}
+
+.seance-table-wrapper {
+  overflow: visible;
+  padding: 1.25rem 1.5rem;
 }
 
 .table-disc {
-  fill: var(--surface);
-  stroke: var(--flame);
-  stroke-width: 2;
+  stroke: rgba(255, 181, 71, 0.5);
+  stroke-width: 1.5;
 }
 
 .table-halo {
   fill: none;
   stroke: var(--flame);
-  stroke-width: 3;
+  stroke-width: 2.5;
+}
+
+.table-halo--outer {
+  stroke: rgba(255, 181, 71, 0.2);
+  stroke-width: 6;
 }
 
 .table-pot {
   fill: var(--wax);
   font-family: var(--font-heading);
   text-anchor: middle;
+  font-weight: 600;
 }
+
+/* ─── SVG: candle name labels ─────────────────────────── */
+
+.candle-label {
+  font-family: var(--font-body);
+  fill: rgba(184, 169, 148, 0.8);
+  font-size: 11px;
+}
+
+.candle-label--recipient {
+  fill: var(--flame);
+  font-weight: 600;
+}
+
+/* ─── SVG: candle shapes ──────────────────────────────── */
 
 .candle__wax {
   fill: var(--wax);
@@ -396,8 +506,12 @@ label {
   transform-origin: 50% 100%;
 }
 
+.candle--paid {
+  filter: drop-shadow(0 0 10px rgba(255, 181, 71, 0.9)) drop-shadow(0 0 22px rgba(255, 181, 71, 0.5));
+}
+
 .candle--paid .candle__flame {
-  filter: drop-shadow(0 0 6px var(--flame));
+  fill: #ffd180;
 }
 
 .candle--part .candle__flame {
@@ -416,9 +530,11 @@ label {
   0%,
   100% {
     opacity: 1;
+    filter: drop-shadow(0 0 10px rgba(255, 181, 71, 0.9)) drop-shadow(0 0 22px rgba(255, 181, 71, 0.5));
   }
   50% {
-    opacity: 0.85;
+    opacity: 0.92;
+    filter: drop-shadow(0 0 14px rgba(255, 181, 71, 1)) drop-shadow(0 0 32px rgba(255, 181, 71, 0.65));
   }
 }
 
@@ -438,13 +554,27 @@ label {
   }
 }
 
+@keyframes halo-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
-  .candle--paid .candle__flame {
-    animation: candle-glow 4s ease-in-out infinite;
+  .candle--paid {
+    animation: candle-glow 3.5s ease-in-out infinite;
   }
 
   .candle--part .candle__flame {
-    animation: candle-flicker 3s ease-in-out infinite;
+    animation: candle-flicker 2.8s ease-in-out infinite;
+  }
+
+  .table-halo--outer {
+    animation: halo-pulse 2.5s ease-in-out infinite;
   }
 }
 
