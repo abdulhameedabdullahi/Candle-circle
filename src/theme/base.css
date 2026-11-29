@@ -20,6 +20,22 @@ h3 {
   line-height: 1.25;
 }
 
+h1 {
+  font-size: 1.75rem;
+  margin: 0.75rem 0 0.25rem;
+  letter-spacing: 0.01em;
+}
+
+h2 {
+  font-size: 1.375rem;
+  margin: 0.5rem 0 0.75rem;
+}
+
+h3 {
+  font-size: 1.125rem;
+  margin: 0.75rem 0 0.5rem;
+}
+
 /* One column, readable at 320px. */
 #root,
 .app {
@@ -43,12 +59,119 @@ footer {
   color: var(--muted);
 }
 
+footer {
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid color-mix(in srgb, var(--muted) 30%, transparent);
+  font-size: 0.875rem;
+}
+
 /* Errors: ember text only on night. */
 .error {
   color: var(--ember);
   background: var(--night);
   padding: 0.25rem 0;
 }
+
+/* ─── Status area ─────────────────────────────────────── */
+
+.status-area {
+  min-height: 1.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.status-area [role="status"] p {
+  margin: 0.25rem 0;
+  font-size: 0.9375rem;
+}
+
+/* ─── Top navigation bar for sub-screens ─────────────── */
+
+.screen-nav {
+  display: flex;
+  align-items: center;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--muted) 25%, transparent);
+}
+
+.back-btn {
+  font-size: 0.875rem;
+  padding: 0.375rem 0.75rem;
+  min-height: 36px;
+}
+
+.back-btn::before {
+  content: '← ';
+}
+
+/* ─── Status badges ───────────────────────────────────── */
+
+.badge {
+  display: inline-block;
+  padding: 0.125rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.badge--paid {
+  background: color-mix(in srgb, #4ade80 15%, transparent);
+  color: #86efac;
+  border: 1px solid color-mix(in srgb, #4ade80 35%, transparent);
+}
+
+.badge--part {
+  background: color-mix(in srgb, var(--flame) 15%, transparent);
+  color: var(--flame);
+  border: 1px solid color-mix(in srgb, var(--flame) 35%, transparent);
+}
+
+.badge--unpaid {
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid color-mix(in srgb, var(--muted) 35%, transparent);
+}
+
+.badge--recipient {
+  background: color-mix(in srgb, var(--flame) 18%, transparent);
+  color: var(--wax);
+  border: 1px solid color-mix(in srgb, var(--flame) 45%, transparent);
+}
+
+.badge--complete {
+  background: color-mix(in srgb, #4ade80 12%, transparent);
+  color: #86efac;
+  border: 1px solid color-mix(in srgb, #4ade80 30%, transparent);
+  font-size: 0.75rem;
+}
+
+/* ─── Collection progress bar ─────────────────────────── */
+
+.round-progress {
+  height: 6px;
+  background: color-mix(in srgb, var(--muted) 20%, transparent);
+  border-radius: 3px;
+  margin: 0.25rem 0 1.25rem;
+  overflow: hidden;
+}
+
+.round-progress__fill {
+  height: 100%;
+  background: var(--flame);
+  border-radius: 3px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .round-progress__fill {
+    transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
+/* ─── Member list ─────────────────────────────────────── */
 
 ul.member-list {
   list-style: none;
@@ -60,12 +183,106 @@ ul.member-list {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.5rem 1rem;
-  padding: 0.5rem 0;
-  border-bottom: 1px solid var(--muted);
+  gap: 0.4rem 0.75rem;
+  padding: 0.625rem 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--muted) 30%, transparent);
 }
 
-/* Controls: at least 44px. */
+.member-name {
+  font-weight: 500;
+}
+
+/* ─── Circle list rows ────────────────────────────────── */
+
+.circle-row {
+  cursor: pointer;
+  padding: 0.75rem 0.5rem;
+  border-radius: 0.375rem;
+  margin: 0 -0.5rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--muted) 25%, transparent);
+  transition: background-color 0.12s ease;
+}
+
+.circle-row:hover {
+  background: color-mix(in srgb, var(--flame) 6%, transparent);
+}
+
+.circle-row:active {
+  background: color-mix(in srgb, var(--flame) 12%, transparent);
+}
+
+.circle-row__name {
+  font-weight: 600;
+  flex: 1;
+  font-size: 1.0625rem;
+}
+
+.circle-row__meta {
+  font-size: 0.875rem;
+}
+
+/* ─── Payout panel ────────────────────────────────────── */
+
+.payout-panel {
+  margin: 1rem 0;
+  padding: 0.875rem 1rem;
+  border-radius: 0.5rem;
+  background: color-mix(in srgb, var(--surface) 60%, transparent);
+  border: 1px solid color-mix(in srgb, var(--muted) 40%, transparent);
+}
+
+.payout-panel p {
+  margin: 0 0 0.5rem;
+}
+
+.payout-panel p:last-child {
+  margin-bottom: 0;
+}
+
+.payout-panel[data-ready='true'] {
+  border-color: var(--flame);
+  background: color-mix(in srgb, var(--flame) 8%, var(--surface));
+}
+
+.payout-panel__label {
+  font-weight: 600;
+  color: var(--flame);
+}
+
+/* ─── Screen action buttons ───────────────────────────── */
+
+.screen-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+  margin: 1.5rem 0 0.75rem;
+}
+
+/* ─── Update banner ───────────────────────────────────── */
+
+.update-banner {
+  position: sticky;
+  top: 0.5rem;
+  z-index: 10;
+  background: var(--surface);
+  border: 1px solid var(--flame);
+  border-radius: 0.5rem;
+  padding: 0.5rem 1rem;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+}
+
+.update-banner p {
+  margin: 0;
+  flex: 1;
+}
+
+/* ─── Controls ────────────────────────────────────────── */
+
 button,
 input,
 textarea,
@@ -82,12 +299,28 @@ button {
   border: 2px solid var(--flame);
   padding: 0.5rem 1rem;
   cursor: pointer;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  transition: opacity 0.1s ease, filter 0.1s ease;
+}
+
+button:hover {
+  filter: brightness(1.1);
+}
+
+button:active {
+  filter: brightness(0.9);
 }
 
 button.secondary {
   background: var(--night);
   color: var(--wax);
   border-color: var(--flame);
+  font-weight: 500;
+}
+
+button.secondary:hover {
+  background: color-mix(in srgb, var(--flame) 10%, var(--night));
 }
 
 input,
@@ -97,11 +330,20 @@ textarea {
   border: 2px solid var(--muted);
   padding: 0.5rem 0.75rem;
   width: 100%;
+  transition: border-color 0.15s ease;
+}
+
+input:focus,
+textarea:focus {
+  border-color: var(--flame);
+  outline: none;
 }
 
 label {
   display: block;
   margin: 0.75rem 0 0.25rem;
+  font-weight: 500;
+  font-size: 0.9375rem;
 }
 
 /* Focus ring on every control. */
@@ -110,7 +352,8 @@ label {
   outline-offset: 2px;
 }
 
-/* Table and candles. */
+/* ─── Table and candles ───────────────────────────────── */
+
 .seance-table {
   display: block;
   width: 100%;

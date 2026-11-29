@@ -4,6 +4,7 @@ export type CircleRow = {
   /** 1-based round shown to the user. */
   round: number;
   total: number;
+  complete?: boolean;
 };
 
 export type CircleListProps = {
@@ -22,9 +23,12 @@ export function CircleList({ rows, onStart, onOpen }: CircleListProps) {
       ) : (
         <ul className="member-list">
           {rows.map((row) => (
-            <li key={row.id} className="member-row">
-              <span>{row.name}</span>
-              <span className="muted">{`Round ${row.round} of ${row.total}`}</span>
+            <li key={row.id} className="member-row circle-row">
+              <span className="circle-row__name">{row.name}</span>
+              <span className="muted circle-row__meta">{`Round ${row.round} of ${row.total}`}</span>
+              {row.complete && (
+                <span className="badge badge--complete">Complete</span>
+              )}
               <button type="button" className="secondary" onClick={() => onOpen(row.id)}>
                 Open
               </button>

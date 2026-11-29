@@ -68,6 +68,12 @@ export function CircleScreen({ circle, ledger, renderRecordForm, renderPayout }:
   const openMember =
     !complete && openMemberId !== null ? circle.members.find((m) => m.id === openMemberId) : undefined;
 
+  const percent = complete
+    ? 100
+    : summary.expectedKobo === 0
+      ? 0
+      : Math.min(100, Math.round((summary.collectedKobo / summary.expectedKobo) * 100));
+
   return (
     <div className="circle-screen" ref={rootRef}>
       {complete ? (
@@ -80,6 +86,16 @@ export function CircleScreen({ circle, ledger, renderRecordForm, renderPayout }:
       <p>
         {formatKobo(summary.collectedKobo)} of {formatKobo(summary.expectedKobo)} in the pot
       </p>
+      <div
+        className="round-progress"
+        role="progressbar"
+        aria-valuenow={percent}
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-label="Pot collected"
+      >
+        <div className="round-progress__fill" style={{ width: `${percent}%` }} />
+      </div>
       <SeanceTable circle={circle} summary={summary} />
       <MemberList
         circle={circle}

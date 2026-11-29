@@ -118,7 +118,7 @@ export function App({ env = defaultEnv }: AppProps) {
     void save();
   };
 
-  // Load the list each time the list screen shows.
+  // Load the list each time the list screen shows. All ledgers fetched in parallel.
   useEffect(() => {
     if (screen !== 'list') return;
     let cancelled = false;
@@ -130,19 +130,23 @@ export function App({ env = defaultEnv }: AppProps) {
         setRows([]);
         return;
       }
-      const next: CircleRow[] = [];
-      for (const circle of listed.value.circles) {
-        const loaded = await loadLedger(circle.id);
+      const ledgerResults = await Promise.all(
+        listed.value.circles.map((c) => loadLedger(c.id)),
+      );
+      if (cancelled) return;
+      const next: CircleRow[] = listed.value.circles.map((circle, i) => {
+        const loaded = ledgerResults[i]!;
         const ledger = loaded.ok ? loaded.value : newLedger(circle.id);
         const total = circle.members.length;
         const current = currentRoundIndex(circle, ledger);
-        next.push({
+        return {
           id: circle.id,
           name: circle.name,
           round: current === null ? total : current + 1,
           total,
-        });
-      }
+          complete: current === null,
+        };
+      });
       if (!cancelled) setRows(next);
     })();
     return () => {
@@ -259,17 +263,22 @@ export function App({ env = defaultEnv }: AppProps) {
         )}
         {screen === 'create' && (
           <>
-            <h2>Start a circle</h2>
-            <CreateCircleForm env={env} onCreated={created} onNotice={setNotice} />
-            <p>
-              <button type="button" className="secondary" onClick={goToList}>
+            <nav className="screen-nav">
+              <button type="button" className="secondary back-btn" onClick={goToList}>
                 Back to circles
               </button>
-            </p>
+            </nav>
+            <h2>Start a circle</h2>
+            <CreateCircleForm env={env} onCreated={created} onNotice={setNotice} />
           </>
         )}
         {screen === 'circle' && (
           <>
+            <nav className="screen-nav">
+              <button type="button" className="secondary back-btn" onClick={goToList}>
+                Back to circles
+              </button>
+            </nav>
             <h2>{openName}</h2>
             {open ? (
               <CircleScreen
@@ -299,22 +308,17 @@ export function App({ env = defaultEnv }: AppProps) {
                 )}
               />
             ) : null}
-            <p>
+            <div className="screen-actions">
               <button type="button" className="secondary" onClick={saveBackup}>
                 Save a backup
               </button>
-            </p>
-            <p>
               <button type="button" className="secondary" onClick={() => void shareStatus()}>
                 Share circle status
               </button>
-            </p>
+            </div>
             {manualText !== null && (
               <textarea readOnly aria-label="Circle status" value={manualText} rows={6} />
             )}
-            <button type="button" className="secondary" onClick={goToList}>
-              Back to circles
-            </button>
           </>
         )}
       </section>

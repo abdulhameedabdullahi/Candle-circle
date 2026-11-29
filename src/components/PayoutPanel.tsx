@@ -27,7 +27,7 @@ export function PayoutPanel({ circle, ledger, roundIndex, env, onPaidOut, onNoti
   if (summary.remainingKobo !== 0) {
     const waiting = summary.members.filter((m) => m.status !== 'paid').length;
     return (
-      <div className="payout-panel">
+      <div className="payout-panel" data-ready="false">
         <p>{waitingText(waiting)}</p>
       </div>
     );
@@ -49,7 +49,8 @@ export function PayoutPanel({ circle, ledger, roundIndex, env, onPaidOut, onNoti
   };
 
   return (
-    <div className="payout-panel">
+    <div className="payout-panel" data-ready="true">
+      <p className="payout-panel__label">All candles lit — ready to hand over!</p>
       <button type="button" onClick={handOver}>
         Hand over the pot to {recipient}
       </button>

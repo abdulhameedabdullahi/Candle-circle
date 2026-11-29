@@ -31,10 +31,12 @@ export function MemberList({ circle, summary, canRecord, onRecord, headingRef }:
           const status = row?.status ?? 'unpaid';
           const isRecipient = m.id === summary.recipient.id;
           return (
-            <li key={m.id} data-member-id={m.id}>
-              <span className="member-name">{m.name}</span>{' '}
-              <span className="member-status">{STATUS_TEXT[status]}</span>
-              {isRecipient ? <span className="member-turn"> Collects this round</span> : null}
+            <li key={m.id} className="member-row" data-member-id={m.id} data-status={status}>
+              <span className="member-name">{m.name}</span>
+              <span className={`member-status badge badge--${status}`}>{STATUS_TEXT[status]}</span>
+              {isRecipient ? (
+                <span className="member-turn badge badge--recipient">Collects this round</span>
+              ) : null}
               {canRecord && status !== 'paid' ? (
                 <>
                   {' '}

@@ -99,6 +99,7 @@ export function CreateCircleForm({ env, onCreated, onNotice }: CreateCircleFormP
       <textarea
         id="circle-members"
         rows={6}
+        placeholder={'Ada\nBola\nChi\nDami'}
         value={membersText}
         onChange={(e) => setMembersText(e.target.value)}
       />
