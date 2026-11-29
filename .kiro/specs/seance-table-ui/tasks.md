@@ -27,23 +27,23 @@ Four batches. Stop and commit between batches. Never edit a failing test without
   - Run `npm run build`
 ## Batch 2: list and create screens, storage wiring, save status
 **STOP: commit Batch 1 before starting Batch 2.**
-- [~] 7. Add the messages and saving helpers in `src/domain-ui`
+- [x] 7. Add the messages and saving helpers in `src/domain-ui`
   - `messages.ts`: `createErrorText` and `contributionErrorText` with the exact strings from 4.4 and 6.4.
   - `saving.ts`: `persist(circle, ledger, circleStored)` returning `'saved' | 'failed' | 'unavailable'`.
   - _Requirements: 4.4, 6.4, 8.1, 8.2, 8.3_
-- [~] 8. Build the app shell in `src/App.tsx` and `src/components`
+- [x] 8. Build the app shell in `src/App.tsx` and `src/components`
   - `AppEnv` with defaults (`crypto.randomUUID`, `new Date().toISOString()`, `crypto.getRandomValues`) and an optional `env` prop. Screen state `list | create | circle`. Import both CSS files.
   - `StatusArea` (one persistent `role="status"` with an action line and a save line, "Try again" button beside it) and `Footer` on every screen.
   - _Requirements: 4.1, 4.2, 4.3, 8.1, 8.2, 8.3, 10.1_
-- [~] 9. Build the list and create screens
+- [x] 9. Build the list and create screens
   - `CircleList`: empty text and "Start a circle"; rows with name, "Round {n} of {total}" and "Open".
   - `CreateCircleForm`: three labelled fields, "Draw the order" (`orderByDraw`), "Light the circle" (`createCircle`, `newLedger`, save), exact error texts.
   - _Requirements: 4.2, 4.3, 4.4_
-- [~] 10. Write component tests for Batch 2
+- [x] 10. Write component tests for Batch 2
   - Empty list and footer, create flow, one test per error string in 4.4, "Draw the order" with fixed randoms, a saved circle shows in the list with "Open", "Saved on this phone.", save failure then "Try again", storage unavailable text and the session still works.
   - Update `src/App.test.tsx` only if the footer text moves (it should not).
   - _Requirements: 4.1 to 4.4, 8.1 to 8.3_
-- [~] 11. Check Batch 2
+- [-] 11. Check Batch 2
   - Run `npm run typecheck`
   - Run `npm test`
   - Run `npm run build`
