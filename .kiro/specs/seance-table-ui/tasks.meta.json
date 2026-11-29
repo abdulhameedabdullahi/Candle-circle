@@ -1,0 +1,219 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1. Add the theme in `src/theme/theme.css` and `src/theme/base.css`": [
+      {
+        "executionId": "5a4db0ac-5fee-40bc-aa5c-d9b56514ef8c",
+        "chatSessionId": "sess_610630c2-aa0c-4aee-bf7b-d5030c290a85",
+        "timestamp": 1795885734114
+      },
+      {
+        "executionId": "5a4db0ac-5fee-40bc-aa5c-d9b56514ef8c",
+        "chatSessionId": "sess_610630c2-aa0c-4aee-bf7b-d5030c290a85",
+        "timestamp": 1795885743300
+      },
+      {
+        "executionId": "5a4db0ac-5fee-40bc-aa5c-d9b56514ef8c",
+        "chatSessionId": "sess_610630c2-aa0c-4aee-bf7b-d5030c290a85",
+        "timestamp": 1795885776860
+      }
+    ],
+    "2. Write the contrast test in `src/theme/palette.test.ts`": [
+      {
+        "executionId": "5a4db0ac-5fee-40bc-aa5c-d9b56514ef8c",
+        "chatSessionId": "sess_610630c2-aa0c-4aee-bf7b-d5030c290a85",
+        "timestamp": 1795885734437
+      },
+      {
+        "executionId": "5a4db0ac-5fee-40bc-aa5c-d9b56514ef8c",
+        "chatSessionId": "sess_610630c2-aa0c-4aee-bf7b-d5030c290a85",
+        "timestamp": 1795885780029
+      },
+      {
+        "executionId": "5a4db0ac-5fee-40bc-aa5c-d9b56514ef8c",
+        "chatSessionId": "sess_610630c2-aa0c-4aee-bf7b-d5030c290a85",
+        "timestamp": 1795887308069
+      }
+    ],
+    "3. Implement `seanceLayout` in `src/domain-ui/seanceLayout.ts`": [
+      {
+        "executionId": "5a4db0ac-5fee-40bc-aa5c-d9b56514ef8c",
+        "chatSessionId": "sess_610630c2-aa0c-4aee-bf7b-d5030c290a85",
+        "timestamp": 1795885735198
+      },
+      {
+        "executionId": "5a4db0ac-5fee-40bc-aa5c-d9b56514ef8c",
+        "chatSessionId": "sess_610630c2-aa0c-4aee-bf7b-d5030c290a85",
+        "timestamp": 1795887313168
+      },
+      {
+        "executionId": "5a4db0ac-5fee-40bc-aa5c-d9b56514ef8c",
+        "chatSessionId": "sess_610630c2-aa0c-4aee-bf7b-d5030c290a85",
+        "timestamp": 1795887471288
+      }
+    ],
+    "4. Implement the summary builder and file name in `src/domain-ui`": [
+      {
+        "executionId": "5a4db0ac-5fee-40bc-aa5c-d9b56514ef8c",
+        "chatSessionId": "sess_610630c2-aa0c-4aee-bf7b-d5030c290a85",
+        "timestamp": 1795885735492
+      },
+      {
+        "executionId": "5a4db0ac-5fee-40bc-aa5c-d9b56514ef8c",
+        "chatSessionId": "sess_610630c2-aa0c-4aee-bf7b-d5030c290a85",
+        "timestamp": 1795887475780
+      },
+      {
+        "executionId": "5a4db0ac-5fee-40bc-aa5c-d9b56514ef8c",
+        "chatSessionId": "sess_610630c2-aa0c-4aee-bf7b-d5030c290a85",
+        "timestamp": 1795887571160
+      }
+    ],
+    "5. Write example tests and property tests": [
+      {
+        "executionId": "5a4db0ac-5fee-40bc-aa5c-d9b56514ef8c",
+        "chatSessionId": "sess_610630c2-aa0c-4aee-bf7b-d5030c290a85",
+        "timestamp": 1795885735580
+      },
+      {
+        "executionId": "5a4db0ac-5fee-40bc-aa5c-d9b56514ef8c",
+        "chatSessionId": "sess_610630c2-aa0c-4aee-bf7b-d5030c290a85",
+        "timestamp": 1795887575368
+      },
+      {
+        "executionId": "5a4db0ac-5fee-40bc-aa5c-d9b56514ef8c",
+        "chatSessionId": "sess_610630c2-aa0c-4aee-bf7b-d5030c290a85",
+        "timestamp": 1795887833850
+      }
+    ],
+    "6. Check Batch 1": [
+      {
+        "executionId": "5a4db0ac-5fee-40bc-aa5c-d9b56514ef8c",
+        "chatSessionId": "sess_610630c2-aa0c-4aee-bf7b-d5030c290a85",
+        "timestamp": 1795885735648
+      },
+      {
+        "executionId": "5a4db0ac-5fee-40bc-aa5c-d9b56514ef8c",
+        "chatSessionId": "sess_610630c2-aa0c-4aee-bf7b-d5030c290a85",
+        "timestamp": 1795887838672
+      },
+      {
+        "executionId": "5a4db0ac-5fee-40bc-aa5c-d9b56514ef8c",
+        "chatSessionId": "sess_610630c2-aa0c-4aee-bf7b-d5030c290a85",
+        "timestamp": 1795888346787
+      }
+    ],
+    "7. Add the messages and saving helpers in `src/domain-ui`": [
+      {
+        "executionId": "5a4db0ac-5fee-40bc-aa5c-d9b56514ef8c",
+        "chatSessionId": "sess_610630c2-aa0c-4aee-bf7b-d5030c290a85",
+        "timestamp": 1795885735764
+      }
+    ],
+    "8. Build the app shell in `src/App.tsx` and `src/components`": [
+      {
+        "executionId": "5a4db0ac-5fee-40bc-aa5c-d9b56514ef8c",
+        "chatSessionId": "sess_610630c2-aa0c-4aee-bf7b-d5030c290a85",
+        "timestamp": 1795885735888
+      }
+    ],
+    "9. Build the list and create screens": [
+      {
+        "executionId": "5a4db0ac-5fee-40bc-aa5c-d9b56514ef8c",
+        "chatSessionId": "sess_610630c2-aa0c-4aee-bf7b-d5030c290a85",
+        "timestamp": 1795885736018
+      }
+    ],
+    "10. Write component tests for Batch 2": [
+      {
+        "executionId": "5a4db0ac-5fee-40bc-aa5c-d9b56514ef8c",
+        "chatSessionId": "sess_610630c2-aa0c-4aee-bf7b-d5030c290a85",
+        "timestamp": 1795885736108
+      }
+    ],
+    "11. Check Batch 2": [
+      {
+        "executionId": "5a4db0ac-5fee-40bc-aa5c-d9b56514ef8c",
+        "chatSessionId": "sess_610630c2-aa0c-4aee-bf7b-d5030c290a85",
+        "timestamp": 1795885736197
+      }
+    ],
+    "12. Build the table in `src/components/SeanceTable.tsx` and `Candle.tsx`": [
+      {
+        "executionId": "5a4db0ac-5fee-40bc-aa5c-d9b56514ef8c",
+        "chatSessionId": "sess_610630c2-aa0c-4aee-bf7b-d5030c290a85",
+        "timestamp": 1795885736283
+      }
+    ],
+    "13. Build the circle screen and member list": [
+      {
+        "executionId": "5a4db0ac-5fee-40bc-aa5c-d9b56514ef8c",
+        "chatSessionId": "sess_610630c2-aa0c-4aee-bf7b-d5030c290a85",
+        "timestamp": 1795885736386
+      }
+    ],
+    "14. Build `RecordPaymentForm` with focus handling": [
+      {
+        "executionId": "5a4db0ac-5fee-40bc-aa5c-d9b56514ef8c",
+        "chatSessionId": "sess_610630c2-aa0c-4aee-bf7b-d5030c290a85",
+        "timestamp": 1795885736478
+      }
+    ],
+    "15. Build `PayoutPanel`": [
+      {
+        "executionId": "5a4db0ac-5fee-40bc-aa5c-d9b56514ef8c",
+        "chatSessionId": "sess_610630c2-aa0c-4aee-bf7b-d5030c290a85",
+        "timestamp": 1795885736565
+      }
+    ],
+    "16. Write component tests for Batch 3": [
+      {
+        "executionId": "5a4db0ac-5fee-40bc-aa5c-d9b56514ef8c",
+        "chatSessionId": "sess_610630c2-aa0c-4aee-bf7b-d5030c290a85",
+        "timestamp": 1795885736763
+      }
+    ],
+    "17. Check Batch 3": [
+      {
+        "executionId": "5a4db0ac-5fee-40bc-aa5c-d9b56514ef8c",
+        "chatSessionId": "sess_610630c2-aa0c-4aee-bf7b-d5030c290a85",
+        "timestamp": 1795885736835
+      }
+    ],
+    "18. Build backup download and restore": [
+      {
+        "executionId": "5a4db0ac-5fee-40bc-aa5c-d9b56514ef8c",
+        "chatSessionId": "sess_610630c2-aa0c-4aee-bf7b-d5030c290a85",
+        "timestamp": 1795885736936
+      }
+    ],
+    "19. Build share in `src/domain-ui/share.ts` and the share panel": [
+      {
+        "executionId": "5a4db0ac-5fee-40bc-aa5c-d9b56514ef8c",
+        "chatSessionId": "sess_610630c2-aa0c-4aee-bf7b-d5030c290a85",
+        "timestamp": 1795885737046
+      }
+    ],
+    "20. Write component tests for Batch 4": [
+      {
+        "executionId": "5a4db0ac-5fee-40bc-aa5c-d9b56514ef8c",
+        "chatSessionId": "sess_610630c2-aa0c-4aee-bf7b-d5030c290a85",
+        "timestamp": 1795885737141
+      }
+    ],
+    "21. Add a \"UI\" section to `docs/ARCHITECTURE.md`": [
+      {
+        "executionId": "5a4db0ac-5fee-40bc-aa5c-d9b56514ef8c",
+        "chatSessionId": "sess_610630c2-aa0c-4aee-bf7b-d5030c290a85",
+        "timestamp": 1795885737382
+      }
+    ],
+    "22. Final task: update `KIRO_NOTES.md`, then check": [
+      {
+        "executionId": "5a4db0ac-5fee-40bc-aa5c-d9b56514ef8c",
+        "chatSessionId": "sess_610630c2-aa0c-4aee-bf7b-d5030c290a85",
+        "timestamp": 1795885737495
+      }
+    ]
+  }
+}
