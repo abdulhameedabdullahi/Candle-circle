@@ -45,10 +45,13 @@ type AmountPick =
   | { kind: 'over' }
   | { kind: 'bad'; value: number };
 
-type MemberPick = { kind: 'index'; value: number } | { kind: 'unknown' };
+/** 
+extUnpaid picks the first member who has not paid in full for the chosen round, so rounds can fill. */
+type MemberPick = { kind: 'index'; value: number } | { kind: 'unknown' } | { kind: 'nextUnpaid' };
 
 interface RawCommand {
-  type: 'contribute' | 'payout';
+  /** guided plays the next sensible step: fill the current round, then pay it out. */
+  type: 'contribute' | 'payout' | 'guided';
   round: RoundPick;
   amount: AmountPick;
   member: MemberPick;
@@ -66,6 +69,8 @@ const roundPickArb: fc.Arbitrary<RoundPick> = fc.oneof(
     { kind: 'exact', value: Number.MAX_SAFE_INTEGER },
   ) },
   { weight: 2, arbitrary: fc.integer({ min: 1, max: 3 }).map((value): RoundPick => ({ kind: 'offset', value })) },
+  // Earlier rounds, which may already be paid out (ROUND_CLOSED, ALREADY_PAID_OUT).
+  { weight: 2, arbitrary: fc.integer({ min: -3, max: -1 }).map((value): RoundPick => ({ kind: 'offset', value })) },
 );
 
 const amountPickArb: fc.Arbitrary<AmountPick> = fc.oneof(
@@ -83,12 +88,13 @@ const amountPickArb: fc.Arbitrary<AmountPick> = fc.oneof(
 );
 
 const memberPickArb: fc.Arbitrary<MemberPick> = fc.oneof(
+  { weight: 20, arbitrary: fc.constant<MemberPick>({ kind: 'nextUnpaid' }) },
   { weight: 12, arbitrary: fc.nat({ max: 29 }).map((value): MemberPick => ({ kind: 'index', value })) },
   { weight: 1, arbitrary: fc.constant<MemberPick>({ kind: 'unknown' }) },
 );
 
 const rawCommandArb: fc.Arbitrary<RawCommand> = fc.record({
-  type: fc.constantFrom<'contribute' | 'payout'>('contribute', 'contribute', 'payout'),
+  type: fc.constantFrom<'contribute' | 'payout' | 'guided'>('contribute', 'contribute', 'payout', 'guided'),
   round: roundPickArb,
   amount: amountPickArb,
   member: memberPickArb,
@@ -110,7 +116,16 @@ const circleSetupArb = fc.record({
   contribution: smallContributionArb,
 });
 
-const sequenceArb = fc.array(rawCommandArb, { minLength: 1, maxLength: 120 });
+/** Mostly guided steps, with some noise, so full rounds and completed cycles are common. */
+const guidedCommandArb: fc.Arbitrary<RawCommand> = fc.oneof(
+  { weight: 4, arbitrary: rawCommandArb.map((raw): RawCommand => ({ ...raw, type: 'guided' })) },
+  { weight: 1, arbitrary: rawCommandArb },
+);
+
+const sequenceArb = fc.oneof(
+  { weight: 2, arbitrary: fc.array(rawCommandArb, { minLength: 1, maxLength: 120 }) },
+  { weight: 1, arbitrary: fc.array(guidedCommandArb, { minLength: 20, maxLength: 150 }) },
+);
 
 function resolve(
   raw: RawCommand,
@@ -137,10 +152,27 @@ function resolve(
 
   const id = raw.reuseId !== null && raw.reuseId < step ? `cmd-${raw.reuseId}` : `cmd-${step}`;
 
+  if (raw.type === 'guided') {
+    if (current === null) return { type: 'payout', id, roundIndex: last };
+    if (modelCollected(state, current) === modelPot(model)) return { type: 'payout', id, roundIndex: current };
+    const member = circle.members.find((m) => modelPaidBy(state, current, m.id) < circle.contributionKobo);
+    if (!member) return { type: 'payout', id, roundIndex: current };
+    return {
+      type: 'contribute',
+      id,
+      roundIndex: current,
+      memberId: member.id,
+      amountKobo: circle.contributionKobo - modelPaidBy(state, current, member.id),
+    };
+  }
+
   if (raw.type === 'payout') return { type: 'payout', id, roundIndex };
 
+  const contributionRound = roundIndex;
   const memberId =
-    raw.member.kind === 'unknown'
+    raw.member.kind === 'nextUnpaid'
+      ? (circle.members.find((m) => modelPaidBy(state, contributionRound, m.id) < circle.contributionKobo) ?? circle.members[0]!).id
+      : raw.member.kind === 'unknown'
       ? 'no-such-member'
       : (circle.members[raw.member.value % circle.members.length] as { id: string }).id;
 
@@ -224,65 +256,132 @@ function checkMoneyRules(circle: Circle, ledger: Ledger): void {
   expect(progress.complete).toBe(ledger.payouts.length === n);
 }
 
+type Setup = { members: Array<{ id: string; name: string }>; contribution: number };
+
+/** What one generated sequence reached. */
+interface SequenceReport {
+  fullRound: boolean;
+  completedCycle: boolean;
+  errorCodes: Set<string>;
+}
+
+/** Runs one sequence against the real functions and the model. Returns null when the setup is not a valid circle. */
+function runSequence(setup: Setup, raws: readonly RawCommand[]): SequenceReport | null {
+  const created = createCircle({
+    id: 'circle-1',
+    name: 'Test circle',
+    contributionKobo: setup.contribution,
+    memberNames: setup.members.map((m) => m.name),
+    memberIds: setup.members.map((m) => m.id),
+  });
+  if (!created.ok) return null;
+  const circle = deepFreeze(created.value);
+
+  let ledger: Ledger = deepFreeze(newLedger(circle.id));
+  let state: ModelState = EMPTY_MODEL_STATE;
+  const model = toModelCircle(circle);
+  const report: SequenceReport = { fullRound: false, completedCycle: false, errorCodes: new Set() };
+
+  raws.forEach((raw, step) => {
+    const cmd = resolve(raw, step, circle, state);
+    const before = structuredClone(ledger);
+    const expected = modelStep(model, state, cmd);
+
+    const actual =
+      cmd.type === 'contribute'
+        ? recordContribution(circle, ledger, {
+            id: cmd.id,
+            roundIndex: cmd.roundIndex,
+            memberId: cmd.memberId,
+            amountKobo: cmd.amountKobo,
+            paidAt: '2025-01-01T00:00:00.000Z',
+          })
+        : recordPayout(circle, ledger, {
+            id: cmd.id,
+            roundIndex: cmd.roundIndex,
+            paidAt: '2025-01-01T00:00:00.000Z',
+          });
+
+    if (expected.ok) {
+      expect(actual.ok).toBe(true);
+      if (!actual.ok) return;
+      expect(toModelState(actual.value)).toEqual(expected.state);
+      // The input ledger is untouched and a new object is returned.
+      expect(ledger).toEqual(before);
+      expect(actual.value).not.toBe(ledger);
+      ledger = deepFreeze(actual.value);
+      state = expected.state;
+    } else {
+      expect(actual.ok).toBe(false);
+      if (actual.ok) return;
+      expect(actual.error.code).toBe(expected.code);
+      expect(ledger).toEqual(before);
+      report.errorCodes.add(actual.error.code);
+    }
+    checkMoneyRules(circle, ledger);
+  });
+
+  // A payout is only recorded for a round that collected the whole pot.
+  report.fullRound = ledger.payouts.length > 0;
+  report.completedCycle = ledger.payouts.length === circle.members.length;
+  return report;
+}
+
+// **Validates: Requirements 5.8, 6.1, 6.2, 6.3, 6.4, 6.5**
 describe('P4: ledger model', () => {
   it('matches the independent model for random contribute and payout sequences', () => {
     fc.assert(
       fc.property(circleSetupArb, sequenceArb, (setup, raws) => {
-        const created = createCircle({
-          id: 'circle-1',
-          name: 'Test circle',
-          contributionKobo: setup.contribution,
-          memberNames: setup.members.map((m) => m.name),
-          memberIds: setup.members.map((m) => m.id),
-        });
         // validMembersArb names are valid and distinct (case-insensitively may collide); skip those.
-        fc.pre(created.ok);
-        if (!created.ok) return;
-        const circle = deepFreeze(created.value);
-
-        let ledger: Ledger = deepFreeze(newLedger(circle.id));
-        let state: ModelState = EMPTY_MODEL_STATE;
-        const model = toModelCircle(circle);
-
-        raws.forEach((raw, step) => {
-          const cmd = resolve(raw, step, circle, state);
-          const before = structuredClone(ledger);
-          const expected = modelStep(model, state, cmd);
-
-          const actual =
-            cmd.type === 'contribute'
-              ? recordContribution(circle, ledger, {
-                  id: cmd.id,
-                  roundIndex: cmd.roundIndex,
-                  memberId: cmd.memberId,
-                  amountKobo: cmd.amountKobo,
-                  paidAt: '2025-01-01T00:00:00.000Z',
-                })
-              : recordPayout(circle, ledger, {
-                  id: cmd.id,
-                  roundIndex: cmd.roundIndex,
-                  paidAt: '2025-01-01T00:00:00.000Z',
-                });
-
-          if (expected.ok) {
-            expect(actual.ok).toBe(true);
-            if (!actual.ok) return;
-            expect(toModelState(actual.value)).toEqual(expected.state);
-            // The input ledger is untouched and a new object is returned.
-            expect(ledger).toEqual(before);
-            expect(actual.value).not.toBe(ledger);
-            ledger = deepFreeze(actual.value);
-            state = expected.state;
-          } else {
-            expect(actual.ok).toBe(false);
-            if (actual.ok) return;
-            expect(actual.error.code).toBe(expected.code);
-            expect(ledger).toEqual(before);
-          }
-          checkMoneyRules(circle, ledger);
-        });
+        const report = runSequence(setup, raws);
+        fc.pre(report !== null);
       }),
       PROPERTY_OPTIONS,
     );
-  });
+  }, 60000);
+
+  // Error codes the two commands can return. createCircle and orderByDraw codes cannot come from them.
+  const REACHABLE_CODES = [
+    'INVALID_AMOUNT',
+    'INVALID_ROUND',
+    'FUTURE_ROUND',
+    'ROUND_CLOSED',
+    'OVERPAYMENT',
+    'UNKNOWN_MEMBER',
+    'DUPLICATE_ID',
+    'CYCLE_COMPLETE',
+    'NOT_CURRENT_ROUND',
+    'ROUND_NOT_FULL',
+    'ALREADY_PAID_OUT',
+  ];
+
+  // **Validates: Requirements 5.8, 6.2, 6.3, 6.5**
+  it('reaches a full round, a completed cycle and every error code in 500 runs', () => {
+    let fullRounds = 0;
+    let completedCycles = 0;
+    const codeCounts = new Map<string, number>(REACHABLE_CODES.map((code) => [code, 0]));
+
+    fc.assert(
+      fc.property(circleSetupArb, sequenceArb, (setup, raws) => {
+        const report = runSequence(setup, raws);
+        fc.pre(report !== null);
+        if (report === null) return;
+        if (report.fullRound) fullRounds++;
+        if (report.completedCycle) completedCycles++;
+        for (const code of report.errorCodes) codeCounts.set(code, (codeCounts.get(code) ?? 0) + 1);
+      }),
+      { ...PROPERTY_OPTIONS, numRuns: 500 },
+    );
+
+    const report = [
+      `sequences reaching a full round: ${fullRounds}`,
+      `sequences reaching a completed cycle: ${completedCycles}`,
+      ...[...codeCounts].map(([code, count]) => `sequences with ${code}: ${count}`),
+    ].join('\n');
+    console.log(`P4 coverage over 500 runs\n${report}`);
+
+    expect(fullRounds, report).toBeGreaterThan(0);
+    expect(completedCycles, report).toBeGreaterThan(0);
+    for (const [code, count] of codeCounts) expect(count, `${code} never reached\n${report}`).toBeGreaterThan(0);
+  }, 120000);
 });

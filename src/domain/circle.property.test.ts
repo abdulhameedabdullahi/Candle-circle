@@ -34,6 +34,7 @@ import {
 
 const FORBIDDEN = /[\u0000-\u001F\u007F\u202A-\u202E\u2066-\u2069]/;
 
+// **Validates: Requirements 1.1, 1.3**
 describe('P1: sanitiseName', () => {
   it('is idempotent', () => {
     fc.assert(
@@ -80,6 +81,7 @@ const validInputArb: fc.Arbitrary<CreateCircleInput> = memberCountArb.chain((cou
     }),
 );
 
+// **Validates: Requirements 1.2, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6**
 describe('P2: createCircle', () => {
   it('keeps member order and ids unique for valid input', () => {
     fc.assert(
@@ -193,6 +195,7 @@ function deepFreezeMembers<T extends { id: string; name: string }>(members: T[])
   return Object.freeze(members) as T[];
 }
 
+// **Validates: Requirements 3.1, 3.3**
 describe('P3: orderByDraw', () => {
   const drawArb = membersArb.chain((members) =>
     randomsArb(members.length - 1).map((randoms) => ({ members, randoms })),
@@ -252,6 +255,32 @@ const circleArb: fc.Arbitrary<Circle> = fc
     return r.value;
   });
 
+/** A valid circle with 2 to 8 members. P5 plays every round, so it uses fewer members than circleArb. */
+const smallCircleArb: fc.Arbitrary<Circle> = fc.integer({ min: 2, max: 8 }).chain((count) =>
+  fc
+    .tuple(
+      uniqueIdsArb(count),
+      fc.uniqueArray(validNameArb, {
+        minLength: count,
+        maxLength: count,
+        selector: (n) => sanitiseName(n).toLowerCase(),
+      }),
+      fc.integer({ min: 1, max: MAX_KOBO }),
+      fc.uuid(),
+    )
+    .map(([ids, names, contributionKobo, id]) => {
+      const r = createCircle({
+        id,
+        name: 'Test circle',
+        contributionKobo,
+        memberNames: names,
+        memberIds: ids,
+      });
+      if (!r.ok) throw new Error(`generator built an invalid circle: ${r.error.code}`);
+      return r.value;
+    }),
+);
+
 /** Unwraps an ok result or fails the test with the error code. */
 function must<T>(r: { ok: true; value: T } | { ok: false; error: { code: string } }): T {
   if (!r.ok) throw new Error(`unexpected error ${r.error.code}`);
@@ -292,10 +321,11 @@ function playRound(
 
 const splitsArb = fc.array(fc.nat(), { minLength: 30, maxLength: 30 });
 
+// **Validates: Requirements 4.2, 4.3, 6.4, 7.2, 7.3**
 describe('P5: full cycle', () => {
   it('pays every member once, holds nothing and completes', () => {
     fc.assert(
-      fc.property(circleArb, splitsArb, (circle, splits) => {
+      fc.property(smallCircleArb, splitsArb, (circle, splits) => {
         const n = circle.members.length;
         const pot = circle.contributionKobo * n;
         const counter = { n: 0 };
@@ -317,9 +347,10 @@ describe('P5: full cycle', () => {
       }),
       PROPERTY_OPTIONS,
     );
-  });
+  }, 30000);
 });
 
+// **Validates: Requirements 5.6, 5.8**
 describe('P6: overpayment', () => {
   it('rejects any contribution that pushes a member over the contribution and leaves the ledger unchanged', () => {
     fc.assert(
@@ -372,6 +403,7 @@ describe('P6: overpayment', () => {
   });
 });
 
+// **Validates: Requirements 5.1, 6.1, 7.1, 7.2, 7.3**
 describe('P7: frozen inputs and repeat calls', () => {
   const probeArb = fc.record({
     circle: circleArb,

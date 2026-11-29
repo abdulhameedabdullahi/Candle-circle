@@ -1,6 +1,6 @@
 import fc from 'fast-check';
 import { MAX_KOBO, koboFromInt, type Kobo } from '../domain/money';
-import type { Member } from '../domain/circle';
+import { sanitiseName, type Member } from '../domain/circle';
 
 /** Shared fast-check options. Every property test uses this (at least 100 runs). */
 export const PROPERTY_OPTIONS: fc.Parameters<unknown> = { numRuns: 200 };
@@ -36,7 +36,7 @@ export const emptyNameArb: fc.Arbitrary<string> = fc.constantFrom(
   ' ',
   '   ',
   '\t\n',
-  '\u200e\u202e',
+  '\u202e\u2066',
   '\u0000',
   '\u00a0\u3000',
 );
@@ -94,12 +94,16 @@ export const membersArb: fc.Arbitrary<Member[]> = memberCountArb.chain((count) =
     .map(([ids, names]) => ids.map((id, i) => ({ id, name: names[i] ?? '' }))),
 );
 
-/** 2 to 30 members with unique ids and valid, distinct names. */
+/** 2 to 30 members with unique ids and valid names, distinct after sanitising and lower-casing. */
 export const validMembersArb: fc.Arbitrary<Member[]> = memberCountArb.chain((count) =>
   fc
     .tuple(
       uniqueIdsArb(count),
-      fc.uniqueArray(validNameArb, { minLength: count, maxLength: count }),
+      fc.uniqueArray(validNameArb, {
+        minLength: count,
+        maxLength: count,
+        selector: (n) => sanitiseName(n).toLowerCase(),
+      }),
     )
     .map(([ids, names]) => ids.map((id, i) => ({ id, name: names[i] ?? '' }))),
 );
