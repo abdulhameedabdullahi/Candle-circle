@@ -5,6 +5,7 @@
 | 2026 | Project scaffold | - | - | Setup only. Money and Result modules with tests. |
 | 2026 | circle-rules (tasks 1 to 19) | NOT RECORDED. Read from the Kiro usage panel and fill in. | None in `circle.ts`. Property tests caught no implementation bug. They did expose two mistakes in the tests themselves (see below). | See "circle-rules findings". |
 | 2026 | circle-storage (tasks 1 to 19) | NOT RECORDED. Read from the Kiro usage panel and fill in. | None recorded. No property-test failure was reported to the notes author. | See "circle-storage findings". |
+| 2026 | seance-table-ui (tasks 1 to 22) | NOT RECORDED. Read from the Kiro usage panel and fill in. | None. One test expectation was wrong (see below). Flaky tests in circle-rules were seen, not caused by this spec. | See "seance-table-ui findings". |
 
 ## circle-rules findings
 
@@ -36,3 +37,21 @@ What happened, including failures.
 **Credits.** NOT RECORDED. They were not readable from the session. Read them from the Kiro usage panel and fill in.
 
 **Checks.** Results of typecheck, test and build for task 19 are listed in the task report.
+
+## seance-table-ui findings
+
+What happened, including failures.
+
+**Bugs found by tests.** None in the UI code. One test was wrong (task 20). A restore-success test expected "Restored as Ada Ajo." The app shows "Restored as Ada Ajo (restored)." because storage adds " (restored)" to the name. The component was right, so the test expectation was changed.
+
+**Differences between design and build.**
+- On the circle screen, the round heading and "Members" are h3. The circle name is h2.
+- The candle scale is `(400/n)/40`, clamped between 0.3 and 1.2.
+
+**Flaky tests that were already there.** Both are in `src/domain/circle.property.test.ts`. Neither was edited. We were told to proceed.
+- P5 (full cycle) can time out at 5000ms when tests run in parallel.
+- P7: the generator once built DUPLICATE_MEMBER.
+
+**Credits.** NOT RECORDED. They were not readable from the session. Read them from the Kiro usage panel and fill in.
+
+**Checks.** See the results in the task 22 report.

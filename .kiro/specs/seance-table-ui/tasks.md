@@ -43,47 +43,47 @@ Four batches. Stop and commit between batches. Never edit a failing test without
   - Empty list and footer, create flow, one test per error string in 4.4, "Draw the order" with fixed randoms, a saved circle shows in the list with "Open", "Saved on this phone.", save failure then "Try again", storage unavailable text and the session still works.
   - Update `src/App.test.tsx` only if the footer text moves (it should not).
   - _Requirements: 4.1 to 4.4, 8.1 to 8.3_
-- [-] 11. Check Batch 2
+- [x] 11. Check Batch 2
   - Run `npm run typecheck`
   - Run `npm test`
   - Run `npm run build`
 ## Batch 3: circle screen, candles, record payment, payout
 **STOP: commit Batch 2 before starting Batch 3.**
-- [~] 12. Build the table in `src/components/SeanceTable.tsx` and `Candle.tsx`
+- [x] 12. Build the table in `src/components/SeanceTable.tsx` and `Candle.tsx`
   - SVG with `aria-hidden="true"`, candles from `seanceLayout`, pot text in the middle, halo ring behind the recipient. State classes `candle--paid`, `candle--part`, `candle--unpaid`.
   - _Requirements: 3.1, 3.2, 3.3, 3.4_
-- [~] 13. Build the circle screen and member list
+- [x] 13. Build the circle screen and member list
   - Heading "Round {n} of {total}: {recipient} collects", pot line with `formatKobo`, `MemberList` with text statuses, "Record payment for {name}" on rows not paid, the note under the list, the complete-cycle text.
   - _Requirements: 5.1, 5.2, 5.3, 5.4, 10.2_
-- [~] 14. Build `RecordPaymentForm` with focus handling
+- [x] 14. Build `RecordPaymentForm` with focus handling
   - Prefill from `owedKobo`, `parseNairaToKobo`, `recordContribution`, success and error texts, `pendingFocus` plus an effect for focus in and focus back.
   - _Requirements: 6.1, 6.2, 6.3, 6.4, 6.5_
-- [~] 15. Build `PayoutPanel`
+- [x] 15. Build `PayoutPanel`
   - "Waiting for {n} more candle(s).", the "Hand over the pot to {recipient}" button, `recordPayout`, success and last-round texts, save after each change.
   - _Requirements: 7.1, 7.2, 7.3, 8.1_
-- [~] 16. Write component tests for Batch 3
+- [x] 16. Write component tests for Batch 3
   - Candle class per status and the halo on the recipient, SVG is `aria-hidden`, record payment (full, part, overpayment), prefill value, focus in and focus back, payout (waiting with "candle" and "candles", button, success, last round), saved text after each change.
   - _Requirements: 3.1 to 3.4, 5.1 to 5.4, 6.1 to 6.5, 7.1 to 7.3_
-- [~] 17. Check Batch 3
+- [x] 17. Check Batch 3
   - Run `npm run typecheck`
   - Run `npm test`
   - Run `npm run build`
 ## Batch 4: backup, share, about line, docs, notes
 **STOP: commit Batch 3 before starting Batch 4.**
-- [~] 18. Build backup download and restore
+- [x] 18. Build backup download and restore
   - "Save a backup" with `env.download` and `backupFileName`. "Restore a backup" file input with `parseBackup`, `restoreBackup`, fresh ids from `newId`, the three error texts, the "other" text, and "Restored as {name}."
   - _Requirements: 9.1, 9.2_
-- [~] 19. Build share in `src/domain-ui/share.ts` and the share panel
+- [x] 19. Build share in `src/domain-ui/share.ts` and the share panel
   - `ShareEnv`, `deliverShare` (share, then WhatsApp link if online, then clipboard, then read-only textarea), cancelled share shows nothing, never throws. "Share circle status" button, default environment built in `App.tsx`.
   - _Requirements: 9.3, 9.4_
-- [~] 20. Write component tests for Batch 4
+- [x] 20. Write component tests for Batch 4
   - Download file name, restore errors (INVALID_BACKUP, UNSUPPORTED_VERSION, FILE_TOO_LARGE, other) and success, each of the four share paths and a cancelled share with a fake environment, `deliverShare` never throws when the environment functions throw.
   - The footer line shows on the list, create and circle screens.
   - _Requirements: 4.2, 9.1, 9.2, 9.4_
-- [~] 21. Add a "UI" section to `docs/ARCHITECTURE.md`
+- [x] 21. Add a "UI" section to `docs/ARCHITECTURE.md`
   - Theme tokens and contrast rules, layout maths, candle states, screens and state, the injected environment, saving states, backup and share order, accessibility, and the tests.
   - _Requirements: 11.1_
-- [~] 22. Final task: update `KIRO_NOTES.md`, then check
+- [x] 22. Final task: update `KIRO_NOTES.md`, then check
   - Add a row and a "seance-table-ui findings" section: what the spec found, any bug a test caught (or "none"), and the credits used. If credits cannot be read, write "NOT RECORDED" and say so.
   - Run `npm run typecheck`
   - Run `npm test`

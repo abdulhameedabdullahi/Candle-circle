@@ -20,6 +20,20 @@ export function createErrorText(code: string): string {
   }
 }
 
+/** Text for an error from restoring a backup (requirement 9.2). Any other code gives the generic text. */
+export function restoreErrorText(code: string): string {
+  switch (code) {
+    case 'INVALID_BACKUP':
+      return 'That file does not look like a Candle Circle backup.';
+    case 'UNSUPPORTED_VERSION':
+      return 'That backup is from a newer version of the app.';
+    case 'FILE_TOO_LARGE':
+      return 'That file is too big to be a backup.';
+    default:
+      return GENERIC_ERROR_TEXT;
+  }
+}
+
 /**
  * Text for an error from recording a payment (requirement 6.4).
  * `owedText` is the amount the member still owes, already formatted (for example "₦1,500").
